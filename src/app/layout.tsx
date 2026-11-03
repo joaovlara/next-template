@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html className="h-full antialiased">
       <body className="min-h-full flex flex-col">{children}</body>
-      {/* <GoogleTagManager gtmId="GTM-XXXXXXX" /> */}
+      <GoogleTagManager gtmId="" /> 
       <Analytics /> {/*Vercel */}
       <SpeedInsights /> {/*Vercel */}
     </html>
