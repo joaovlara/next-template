@@ -45,7 +45,7 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
                 >
                   <PortfolioCard item={item} className="w-full h-full" />
                   {/* Gradiente sutil para manter o título legível embaixo */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 pointer-events-none" />
                 </motion.div>
               )}
             </AnimatePresence>

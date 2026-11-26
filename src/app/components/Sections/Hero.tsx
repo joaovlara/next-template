@@ -2,6 +2,7 @@ import { infos } from "@data/data";
 import { FaGithub, FaGlobe } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
 import TextType from "../Animations/TexType";
+import SplitText from "../Animations/SplitText";
 import { FadeUp } from "../Animations/FadeUp";
 
 export default function Hero() {
