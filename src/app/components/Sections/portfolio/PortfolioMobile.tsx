@@ -10,48 +10,66 @@ interface PortfolioMobileProps {
 }
 
 export function PortfolioMobile({ items }: PortfolioMobileProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+
+  const toggleItem = (index: number) => {
+    setActiveIndex((prev) => (prev === index ? null : index));
+  };
 
   return (
-    <div className="md:hidden flex flex-col gap-4">
-      {/* Card Principal em Destaque */}
-      <div className="h-80 w-full relative overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeIndex}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="w-full h-full"
-          >
-            <PortfolioCard
-              item={items[activeIndex]}
-              className="w-full h-full"
-            />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+    <div className="md:hidden flex flex-col gap-3">
+      {items.map((item, index) => {
+        const isOpen = activeIndex === index;
 
-      {/* Mini Cards embaixo */}
-      <div className="grid grid-cols-5 gap-2">
-        {items.map((item, index) => {
-          const isActive = activeIndex === index;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setActiveIndex(index)}
-              className={`h-16 rounded-2xl font-bold text-sm transition-all flex items-center justify-center ${
-                isActive
-                  ? "bg-black text-white scale-105 shadow-md"
-                  : "bg-white text-zinc-400 hover:bg-zinc-100"
+        return (
+          <motion.button
+            key={item.id}
+            type="button"
+            onClick={() => toggleItem(index)}
+            aria-expanded={isOpen}
+            animate={{ height: isOpen ? 320 : 64 }} // h-80 (320px) aberto | h-16 (64px) fechado
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className={`relative w-full rounded-2xl overflow-hidden text-left shadow-sm transition-colors ${
+              isOpen ? "bg-black" : "bg-white hover:bg-zinc-50"
+            }`}
+          >
+            {/* Conteúdo do Card (aparece quando aberto) */}
+            <AnimatePresence>
+              {isOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  <PortfolioCard item={item} className="w-full h-full" />
+                  {/* Gradiente sutil para manter o título legível embaixo */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Container do Título: meio-start (fechado) -> embaixo-start (aberto) */}
+            <div
+              className={`relative z-10 w-full h-full px-4 py-4 flex justify-start ${
+                isOpen ? "items-end" : "items-center"
               }`}
             >
-              {item.id}
-            </button>
-          );
-        })}
-      </div>
+              <motion.h3
+                layout
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                className={`font-bold text-base leading-tight ${
+                  isOpen ? "text-white" : "text-zinc-800"
+                }`}
+              >
+                {/* Ajuste para o nome da propriedade no seu PortfolioItem (ex: item.name) */}
+                {item.title}
+              </motion.h3>
+            </div>
+          </motion.button>
+        );
+      })}
     </div>
   );
 }

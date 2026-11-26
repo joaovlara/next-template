@@ -3,7 +3,7 @@ export interface PortfolioItem {
   label: string;
   desktopSpan: string;
   // Quando adicionar os dados reais de @data/data, basta expandir aqui:
-  // title?: string;
+  title?: string;
   // tag?: string;
   // image?: string;
 }
