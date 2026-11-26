@@ -16,11 +16,13 @@ export default function Portfolio() {
   return (
     <section className="py-16 bg-brand-orange text-black">
       <article className="container mx-auto px-4 max-w-7xl">
-        <h2 className="text-4xl md:text-6xl font-bold mb-8">Lorem Ispulumi</h2>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
-          delectus blanditiis ex obcaecati officiis placeat dolorum nulla t
-        </p>
+        <div className="space-y-6 pb-8">
+          <h2 className="text-4xl md:text-6xl font-bold">Lorem Ispulumi</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+            delectus blanditiis ex obcaecati officiis placeat dolorum nulla t
+          </p>
+        </div>
 
         <PortfolioMobile items={portfolioItems} />
         <PortfolioDesktop items={portfolioItems} />
