@@ -26,6 +26,15 @@ export const infos = {
   cv: "",
 };
 
+//Social
+
+export const social = [
+  { name: "instagram", icon: FaInstagram, url: infos.instagram, variant: "orange" as const },
+  { name: "linkedin", icon: FaLinkedin, url: infos.linkedin, variant: "teal" as const },
+  { name: "github", icon: FaGithub, url: infos.github, variant: "black" as const },
+  { name: "whatsapp", icon: FaWhatsapp, url: infos.wppLink, variant: "dark" as const },
+];
+
 // Rotas
 
 export const navigation = [
