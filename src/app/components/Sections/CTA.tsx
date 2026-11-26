@@ -1,6 +1,7 @@
-import { infos, social } from "@data/data";
+import { CTA as ctaData, infos, social } from "@data/data";
+import { FaArrowRight } from "react-icons/fa";
 import Card from "../Cards/Card";
-import Badge from "../Badge"; // ajuste o caminho do import se necessário
+import Badge from "../Badge";
 
 export default function CTA() {
   const email = infos.email || "contato@seudominio.com";
@@ -19,25 +20,24 @@ export default function CTA() {
       >
         <div className="flex flex-col gap-8 md:gap-10">
           <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end">
-            <div className="space-y-6">
+            {/* Largura controlada para quebrar o título naturalmente */}
+            <div className="space-y-6 max-w-3xl">
               <div className="flex items-center gap-4">
                 <span className="h-px w-12 bg-brand-dark/50" />
                 <p className="text-xs md:text-sm tracking-[0.28em] uppercase font-medium">
-                  Vamos criar juntos
+                  {ctaData.eyebrow}
                 </p>
               </div>
 
-              <h3 className="font-bakbak uppercase leading-[0.9] text-5xl sm:text-6xl md:text-7xl lg:text-8xl max-w-5xl">
-                Sua marca
-                <br />
-                merece um site
-                <br />
-                <span className="text-brand-light">a altura.</span>
+              <h3 className="font-bakbak uppercase leading-[0.9] text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
+                {ctaData.title}{" "}
+                <span className="text-brand-light">
+                  {ctaData.titleHighlight}
+                </span>
               </h3>
 
-              <p className="text-lg md:text-2xl max-w-3xl leading-relaxed">
-                Vamos desenvolver uma presenca online clara, memoravel e
-                preparada para gerar resultado.
+              <p className="text-lg md:text-2xl leading-relaxed">
+                {ctaData.description}
               </p>
             </div>
 
@@ -47,19 +47,17 @@ export default function CTA() {
               target={infos.wppLink ? "_blank" : undefined}
               rel={infos.wppLink ? "noopener noreferrer" : undefined}
             >
-              Contato
-              <span aria-hidden="true">&#8594;</span>
+              {ctaData.buttonText}
+              <FaArrowRight className="text-base" aria-hidden="true" />
             </a>
           </div>
 
           <hr className="border-brand-dark/20" />
 
-          {/* Seção inferior com textos reduzidos e badges pretos */}
           <div className="grid gap-8 md:grid-cols-3 text-base">
-            {/* Contato direto */}
             <div className="space-y-2.5">
               <p className="text-xs tracking-[0.24em] uppercase font-medium text-brand-dark/80">
-                Envie sua ideia, faca um orcamento
+                {ctaData.contactLabel}
               </p>
               <div className="space-y-1 font-semibold text-base md:text-lg">
                 <a
@@ -77,10 +75,9 @@ export default function CTA() {
               </div>
             </div>
 
-            {/* Redes sociais com Badges pretos menores */}
             <div className="space-y-2.5">
               <p className="text-xs tracking-[0.24em] uppercase font-medium text-brand-dark/80">
-                Social
+                {ctaData.socialLabel}
               </p>
               <div className="flex flex-wrap gap-2">
                 {social.map((item, index) => {
@@ -106,12 +103,8 @@ export default function CTA() {
               </div>
             </div>
 
-            {/* Texto de apoio reduzido */}
             <div className="text-base md:text-lg leading-relaxed md:max-w-sm">
-              <p>
-                Design, desenvolvimento, tecnologia e estrategia em uma unica
-                experiencia.
-              </p>
+              <p>{ctaData.supportText}</p>
             </div>
           </div>
         </div>

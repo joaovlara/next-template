@@ -59,6 +59,17 @@ export const Services = {};
 
 export const Portfolio = {};
 
-export const CTA = {};
+export const CTA = {
+  eyebrow: "Vamos criar juntos",
+  title: "Sua marca merece um site",
+  titleHighlight: "à altura.",
+  description:
+    "Vamos desenvolver uma presença online clara, memorável e preparada para gerar resultado.",
+  buttonText: "Contato",
+  contactLabel: "Envie sua ideia, faça um orçamento",
+  socialLabel: "Social",
+  supportText:
+    "Design, desenvolvimento, tecnologia e estratégia em uma única experiência.",
+};
 
 export const Footer = {};
