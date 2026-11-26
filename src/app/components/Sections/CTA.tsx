@@ -30,7 +30,7 @@ export default function CTA() {
               </div>
 
               <h3 className="font-bakbak uppercase leading-[0.9] text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-                {ctaData.title}{" "}
+                {ctaData.title}
                 <span className="text-brand-light">
                   {ctaData.titleHighlight}
                 </span>
@@ -94,8 +94,8 @@ export default function CTA() {
                         variant="black"
                         className="px-3 py-1.5 text-xs capitalize transition-transform hover:scale-105"
                       >
-                        <Icon className="text-sm" />
-                        <span>{item.name}</span>
+                        <Icon className="text-sm text-brand-yellow" />
+                        <span className="text-brand-yellow">{item.name}</span>
                       </Badge>
                     </a>
                   );
