@@ -92,7 +92,7 @@ export default function CTA() {
                     >
                       <Badge
                         variant="black"
-                        className="px-3 py-1.5 text-xs capitalize transition-transform hover:scale-105"
+                        className=" transition-transform hover:scale-105"
                       >
                         <Icon className="text-sm text-brand-yellow" />
                         <span className="text-brand-yellow">{item.name}</span>
