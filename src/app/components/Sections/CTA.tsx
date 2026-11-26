@@ -1,13 +1,15 @@
-import { infos } from "@data/data";
+import { infos, social } from "@data/data";
 import Card from "../Cards/Card";
+import Badge from "../Badge"; // ajuste o caminho do import se necessário
 
 export default function CTA() {
-  const email = infos.email || "joaodasilva@email.com";
-  const phone = infos.telefone || "+55 11 99999-9999";
-  const github = infos.github || "https://github.com";
-  const whatsapp = infos.wppLink || "https://wa.me/5511999999999";
-  const linkedin = infos.linkedin || "https://linkedin.com";
-  const instagram = infos.instagram || "https://instagram.com";
+  const email = infos.email || "contato@seudominio.com";
+  const phone = infos.telefone || "(00) 00000-0000";
+  const phoneHref = infos.telefone
+    ? `tel:${infos.telefone.replace(/\D/g, "")}`
+    : "#";
+  const contactHref =
+    infos.wppLink || (infos.email ? `mailto:${infos.email}` : "#");
 
   return (
     <section id="contact" className="container py-8 md:py-10">
@@ -40,8 +42,10 @@ export default function CTA() {
             </div>
 
             <a
-              className="justify-self-start lg:justify-self-end inline-flex items-center gap-4 rounded-full bg-brand-dark text-brand-light px-8 py-4 md:px-10 md:py-5 text-base md:text-lg font-semibold uppercase tracking-wider hover:bg-brand-black"
-              href="#"
+              className="justify-self-start lg:justify-self-end inline-flex items-center gap-4 rounded-full bg-brand-dark text-brand-light px-8 py-4 md:px-10 md:py-5 text-base md:text-lg font-semibold uppercase tracking-wider hover:bg-brand-black transition-colors"
+              href={contactHref}
+              target={infos.wppLink ? "_blank" : undefined}
+              rel={infos.wppLink ? "noopener noreferrer" : undefined}
             >
               Contato
               <span aria-hidden="true">&#8594;</span>
@@ -50,42 +54,60 @@ export default function CTA() {
 
           <hr className="border-brand-dark/20" />
 
-          <div className="grid gap-8 md:grid-cols-3 text-lg">
-            <div className="space-y-3">
-              <p className="text-xs md:text-sm tracking-[0.28em] uppercase font-medium text-brand-dark/80">
+          {/* Seção inferior com textos reduzidos e badges pretos */}
+          <div className="grid gap-8 md:grid-cols-3 text-base">
+            {/* Contato direto */}
+            <div className="space-y-2.5">
+              <p className="text-xs tracking-[0.24em] uppercase font-medium text-brand-dark/80">
                 Envie sua ideia, faca um orcamento
               </p>
-              <div className="space-y-1 font-semibold text-xl md:text-2xl">
-                <a className="block hover:opacity-75" href={`mailto:${email}`}>
+              <div className="space-y-1 font-semibold text-base md:text-lg">
+                <a
+                  className="block hover:opacity-75 transition-opacity"
+                  href={`mailto:${email}`}
+                >
                   {email}
                 </a>
-                <a className="block hover:opacity-75" href={`tel:${phone}`}>
+                <a
+                  className="block hover:opacity-75 transition-opacity"
+                  href={phoneHref}
+                >
                   {phone}
                 </a>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <p className="text-xs md:text-sm tracking-[0.28em] uppercase font-medium text-brand-dark/80">
+            {/* Redes sociais com Badges pretos menores */}
+            <div className="space-y-2.5">
+              <p className="text-xs tracking-[0.24em] uppercase font-medium text-brand-dark/80">
                 Social
               </p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-xl md:text-2xl">
-                <a href={github} target="_blank" rel="noreferrer">
-                  Github
-                </a>
-                <a href={whatsapp} target="_blank" rel="noreferrer">
-                  WhatsApp
-                </a>
-                <a href={linkedin} target="_blank" rel="noreferrer">
-                  Linkedin
-                </a>
-                <a href={instagram} target="_blank" rel="noreferrer">
-                  Instagram
-                </a>
+              <div className="flex flex-wrap gap-2">
+                {social.map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={index}
+                      href={item.url || "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.name}
+                    >
+                      <Badge
+                        variant="black"
+                        className="px-3 py-1.5 text-xs capitalize transition-transform hover:scale-105"
+                      >
+                        <Icon className="text-sm" />
+                        <span>{item.name}</span>
+                      </Badge>
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="text-xl md:text-2xl leading-relaxed md:max-w-sm">
+            {/* Texto de apoio reduzido */}
+            <div className="text-base md:text-lg leading-relaxed md:max-w-sm">
               <p>
                 Design, desenvolvimento, tecnologia e estrategia em uma unica
                 experiencia.
