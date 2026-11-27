@@ -11,7 +11,7 @@ import {
   FaAws,
   FaPenNib,
 } from "react-icons/fa";
-import { SiTailwindcss, SiNextdotjs } from "react-icons/si";
+import { SiTailwindcss, SiNextdotjs, SiH3 } from "react-icons/si";
 
 export const infos = {
   nome: "",
@@ -86,9 +86,35 @@ export const HeroData = {
   ],
 };
 
-export const About = {};
+export const HighlightsData = {
+  h2: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis remim.",
+  cards: [
+    {
+      id: 1,
+      variant: "yellow" as const,
+      title: "Lorem Ipsum",
+      text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.",
+    },
+    {
+      id: 2,
+      variant: "teal" as const,
+      title: "Dolor Sit",
+      text: "Incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.",
+    },
+    {
+      id: 3,
+      variant: "orange" as const,
+      title: "Amet Consectetur",
+      text: "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure.",
+    },
+  ],
+};
 
-export const Highlights = {};
+export const AboutData = {
+  h2: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis remim.",
+  h3: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im",
+  p: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im"
+};
 
 export const Services = {};
 
