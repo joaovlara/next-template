@@ -6,11 +6,11 @@ import { PortfolioDesktop } from "./portfolio/PortfolioDesktop";
 export default function Portfolio() {
   // Futuramente você pode mapear 'infos' para gerar esse array
   const portfolioItems: PortfolioItem[] = [
-    { id: 1, label: "1 (5 cols)", desktopSpan: "md:col-span-5", title: "Project 1" },
-    { id: 2, label: "2 (4 cols)", desktopSpan: "md:col-span-4", title: "Project 2" },
-    { id: 3, label: "3 (3 cols)", desktopSpan: "md:col-span-3", title: "Project 3" },
-    { id: 4, label: "4 (4 cols)", desktopSpan: "md:col-span-4", title: "Project 4" },
-    { id: 5, label: "5 (8 cols)", desktopSpan: "md:col-span-8", title: "Project 5" },
+    { id: 1, label: "1 (5 cols)", desktopSpan: "md:col-span-5", title: "Project 1", image: "/images/factory.png" },
+    { id: 2, label: "2 (4 cols)", desktopSpan: "md:col-span-4", title: "Project 2", image: "/images/factory.png" },
+    { id: 3, label: "3 (3 cols)", desktopSpan: "md:col-span-3", title: "Project 3", image: "/images/factory.png" },
+    { id: 4, label: "4 (4 cols)", desktopSpan: "md:col-span-4", title: "Project 4" , image: "/images/factory.png"},
+    { id: 5, label: "5 (8 cols)", desktopSpan: "md:col-span-8", title: "Project 5" , image: "/images/factory.png"},
   ];
 
   return (
