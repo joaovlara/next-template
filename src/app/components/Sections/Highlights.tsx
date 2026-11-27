@@ -53,10 +53,7 @@ export default function Highlights() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 -mt-50 md:-mt-50">
           <div ref={constraintsRef} className="overflow-hidden">
             <StaggerContainer
-              drag="x"
-              dragConstraints={constraintsRef}
               staggerDelay={0.2}
-              delayChildren={0.1}
               className="flex w-max md:w-full md:grid md:grid-cols-3 gap-6 md:gap-8 cursor-grab active:cursor-grabbing md:cursor-auto"
             >
               {mockCards.map((card) => (

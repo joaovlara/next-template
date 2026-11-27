@@ -29,10 +29,30 @@ export const infos = {
 //Social
 
 export const social = [
-  { name: "instagram", icon: FaInstagram, url: infos.instagram, variant: "orange" as const },
-  { name: "linkedin", icon: FaLinkedin, url: infos.linkedin, variant: "teal" as const },
-  { name: "github", icon: FaGithub, url: infos.github, variant: "black" as const },
-  { name: "whatsapp", icon: FaWhatsapp, url: infos.wppLink, variant: "dark" as const },
+  {
+    name: "instagram",
+    icon: FaInstagram,
+    url: infos.instagram,
+    variant: "orange" as const,
+  },
+  {
+    name: "linkedin",
+    icon: FaLinkedin,
+    url: infos.linkedin,
+    variant: "teal" as const,
+  },
+  {
+    name: "github",
+    icon: FaGithub,
+    url: infos.github,
+    variant: "black" as const,
+  },
+  {
+    name: "whatsapp",
+    icon: FaWhatsapp,
+    url: infos.wppLink,
+    variant: "dark" as const,
+  },
 ];
 
 // Rotas
@@ -47,8 +67,23 @@ export const navigation = [
 
 /* ----------- Home ----------- */
 
-export const Hero = {
-  h1: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+export const HeroData = {
+  h1: "Lorem ipsulume dotr sithe dotmetsas dotmetsas",
+  cardText: "Lorem ipsum dolor sit amet",
+  description:
+    "Lorem ipsulume dotr sithe dotmetsas ipsulume dotr sithe dotmetsas",
+  social: [
+    {
+      name: "GitHub",
+      url: infos.github,
+      icon: FaGithub,
+    },
+    {
+      name: "LinkedIn",
+      url: infos.linkedin,
+      icon: FaLinkedin,
+    },
+  ],
 };
 
 export const About = {};
