@@ -1,80 +1,66 @@
 "use client";
 
-import React from "react";
-import { motion, HTMLMotionProps, Variants } from "framer-motion";
+import { motion, stagger, type Variants } from "motion/react";
+import type { ReactNode } from "react";
 
-// Variantes do Container (controla o tempo entre os itens)
-const containerVariants = (
-  staggerDelay: number,
-  delayChildren: number,
-): Variants => ({
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: staggerDelay,
-      delayChildren: delayChildren,
-    },
-  },
-});
-
-// Variantes do Item (animação individual de cada elemento)
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.9,
-      ease: "easeOut",
-    },
-  },
-};
-
-interface StaggerContainerProps extends HTMLMotionProps<"div"> {
-  children: React.ReactNode;
-  staggerDelay?: number; // Intervalo em segundos entre a entrada de cada item (padrão: 0.15s)
-  delayChildren?: number; // Espera em segundos antes de iniciar a sequência (padrão: 0s)
-  once?: boolean; // Anima apenas uma vez ao scrollar
-  viewportAmount?: number; // Quanto da área precisa estar visível para disparar (0 a 1)
+interface StaggerContainerProps {
+  children: ReactNode;
   className?: string;
+  staggerDelay?: number;
+  startDelay?: number;
+  from?: "first" | "last" | "center" | "edges" | "random";
 }
 
 export function StaggerContainer({
   children,
-  staggerDelay = 0.2,
-  delayChildren = 0,
-  once = true,
-  viewportAmount = 0.2,
-  className = "",
-  ...props
+  className,
+  staggerDelay = 0.1,
+  startDelay = 0,
+  from = "first",
 }: StaggerContainerProps) {
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        delayChildren: stagger(staggerDelay, { startDelay, from }),
+      },
+    },
+  };
+
   return (
     <motion.div
-      variants={containerVariants(staggerDelay, delayChildren)}
+      variants={containerVariants}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once, amount: viewportAmount }}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
       className={className}
-      {...props}
     >
       {children}
     </motion.div>
   );
 }
 
-interface StaggerItemProps extends HTMLMotionProps<"div"> {
-  children: React.ReactNode;
+interface StaggerItemProps {
+  children: ReactNode;
   className?: string;
 }
 
-export function StaggerItem({
-  children,
-  className = "",
-  ...props
-}: StaggerItemProps) {
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+export function StaggerItem({ children, className }: StaggerItemProps) {
   return (
-    <motion.div variants={itemVariants} className={className} {...props}>
+    <motion.div variants={itemVariants} className={className}>
       {children}
     </motion.div>
   );
