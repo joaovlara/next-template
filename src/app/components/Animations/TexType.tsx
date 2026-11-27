@@ -35,11 +35,11 @@ interface TextTypeProps {
 const TextType = ({
   text,
   as: Component = "div",
-  typingSpeed = 50,
+  typingSpeed = 60,
   initialDelay = 0,
   pauseDuration = 2000,
   deletingSpeed = 30,
-  loop = true,
+  loop = false,
   className = "",
   showCursor = true,
   hideCursorWhileTyping = false,
