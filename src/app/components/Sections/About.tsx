@@ -1,7 +1,5 @@
 import { AboutData } from "@data/data";
 import { FaGithub } from "react-icons/fa";
-import { FadeX } from "../Animations/FadeX";
-import SplitText from "gsap/src/SplitText";
 import { FadeUp } from "../Animations/FadeUp";
 
 export default function About() {
@@ -10,7 +8,7 @@ export default function About() {
       <FadeUp>
         <article className="container">
           <h2 className="text-4xl md:text-6xl">{AboutData.h2}</h2>
-          <FadeUp className="container flex flex-row pt-9 space-y-3">
+          <FadeUp className="container flex flex-row pt-9">
             <div className="md:w-2/3">
               <h3 className="text-2xl md:text-4xl">{AboutData.h3}</h3>
               <p>{AboutData.p}</p>
