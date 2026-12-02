@@ -113,10 +113,116 @@ export const HighlightsData = {
 export const AboutData = {
   h2: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis remim.",
   h3: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im",
-  p: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im"
+  p: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im",
 };
 
-export const Services = {};
+export interface DescriptionContent {
+  before: string;
+  highlight?: string;
+  after?: string;
+}
+
+export interface StatItem {
+  value: string;
+  suffix?: string;
+  label: string;
+}
+
+export interface HighlightStatItem extends StatItem {
+  prefix?: string;
+}
+
+export interface ServiceCardItem {
+  id: number;
+  title: string;
+  description: DescriptionContent;
+  primaryStat: StatItem;
+  secondaryStat: StatItem;
+  highlightStat: HighlightStatItem;
+  activeVerticalBars: number;
+  activeHorizontalBars: number;
+}
+
+export interface ServiceCard2Item {
+  id: number;
+  eyebrow: string;
+  title: string;
+  description: DescriptionContent;
+  topCard: {
+    badge: string;
+    value: string;
+    suffix?: string;
+    label: string;
+    bars: number[];
+  };
+  bottomCard: {
+    value: string;
+    suffix?: string;
+    label: string;
+    activeDots: number;
+    tags: string[];
+  };
+}
+
+export const ServicesData: ServiceCardItem[] = [
+  {
+    id: 1,
+    title: "INVESTMENT\nRETURNS",
+    description: {
+      before:
+        "Despite the challenges of an increasingly complex global economy, private equity continues to deliver strong returns. ",
+      highlight:
+        "Over the past five years, the average annual return on private equity investments has outperformed traditional asset classes.",
+      after:
+        " Looking forward, the focus on value creation through operational improvements, coupled with strategic exits, is likely to sustain attractive returns for investors.",
+    },
+    primaryStat: {
+      value: "60",
+      suffix: "%",
+      label: "of\nInvestor",
+    },
+    secondaryStat: {
+      value: "15",
+      suffix: ".8%",
+      label: "Average\nAnnual Returns",
+    },
+    highlightStat: {
+      prefix: "USD",
+      value: "4",
+      suffix: "b",
+      label: "Amount\nInvested",
+    },
+    activeVerticalBars: 5,
+    activeHorizontalBars: 7,
+  },
+];
+
+export const ServicesData2: ServiceCard2Item = {
+  id: 2,
+  eyebrow: "VALUE CREATION",
+  title: "STRATEGIC\nGROWTH",
+  description: {
+    before:
+      "Beyond capital injection, we partner directly with leadership teams to modernize operations and unlock new markets. ",
+    highlight:
+      "Hands-on governance and targeted bolt-on acquisitions accelerate sustainable EBITDA expansion",
+    after: " across every stage of the holding period.",
+  },
+  topCard: {
+    badge: "PERFORMANCE",
+    value: "3.4",
+    suffix: "x",
+    label: "Average\nExit Multiple",
+    bars: [35, 50, 45, 70, 60, 85, 100],
+  },
+  bottomCard: {
+    value: "94",
+    suffix: "%",
+    label: "Portfolio\nRetention Rate",
+    activeDots: 11,
+    tags: ["Operational Scale", "M&A Execution", "Global Reach"],
+  },
+};
 
 export const Portfolio = {};
 
