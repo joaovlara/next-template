@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion, LayoutGroup } from "framer-motion";
 import { PortfolioItem } from "../../../types/types";
 import { PortfolioCard } from "../../Cards/PortfolioCard";
+import { StaggerContainer, StaggerItem } from "../../Animations/Stagger";
 
 interface PortfolioDesktopProps {
   items: PortfolioItem[];
@@ -80,52 +81,68 @@ export function PortfolioDesktop({ items }: PortfolioDesktopProps) {
     <LayoutGroup>
       <div
         style={{ height: `${fixedGridHeight}px` }}
-        className="hidden md:flex md:flex-col gap-4 w-full"
+        className="hidden md:block w-full"
       >
-        {rows.map((row, rowIndex) => {
-          const activeInRow = row.find((entry) => entry.item.id === expandedId);
-          const hasAnyExpanded = expandedId !== null;
+        <StaggerContainer className="flex flex-col gap-4 w-full h-full">
+          {rows.map((row, rowIndex) => {
+            const activeInRow = row.find(
+              (entry) => entry.item.id === expandedId,
+            );
+            const hasAnyExpanded = expandedId !== null;
 
-          // Linha ativa ganha altura vertical; linha inativa encolhe dentro da altura fixa
-          const rowFlexGrow = !hasAnyExpanded ? 1 : activeInRow ? 1.45 : 0.55;
+            // Linha ativa ganha altura vertical; linha inativa encolhe dentro da altura fixa
+            const rowFlexGrow = !hasAnyExpanded ? 1 : activeInRow ? 1.45 : 0.55;
 
-          return (
-            <motion.div
-              key={rowIndex}
-              layout
-              transition={{ type: "spring", stiffness: 260, damping: 28 }}
-              style={{ flexGrow: rowFlexGrow, flexBasis: 0 }}
-              className="flex gap-4 w-full min-h-0"
-            >
-              {row.map(({ item, defaultCols }) => {
-                const isExpanded = expandedId === item.id;
-                const isShrunk = hasAnyExpanded && !isExpanded;
+            return (
+              <motion.div
+                key={rowIndex}
+                layout
+                transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                style={{ flexGrow: rowFlexGrow, flexBasis: 0 }}
+                className="flex gap-4 w-full min-h-0"
+              >
+                {row.map(({ item, defaultCols }) => {
+                  const isExpanded = expandedId === item.id;
+                  const isShrunk = hasAnyExpanded && !isExpanded;
 
-                // Calcula a proporção horizontal na mesma linha sem mudar o lugar do card
-                let cardFlexGrow = defaultCols;
-                if (activeInRow && row.length > 1) {
-                  const expandedCols = activeInRow.defaultCols >= 8 ? 9 : 8;
-                  const remainingCols = 12 - expandedCols;
-                  cardFlexGrow = isExpanded
-                    ? expandedCols
-                    : remainingCols / (row.length - 1);
-                }
+                  // Calcula a proporção horizontal na mesma linha sem mudar o lugar do card
+                  let cardFlexGrow = defaultCols;
+                  if (activeInRow && row.length > 1) {
+                    const expandedCols = activeInRow.defaultCols >= 8 ? 9 : 8;
+                    const remainingCols = 12 - expandedCols;
+                    cardFlexGrow = isExpanded
+                      ? expandedCols
+                      : remainingCols / (row.length - 1);
+                  }
 
-                return (
-                  <PortfolioCard
-                    key={item.id}
-                    item={item}
-                    isExpanded={isExpanded}
-                    isShrunk={isShrunk}
-                    onToggle={() => handleSelectCard(item.id)}
-                    style={{ flexGrow: cardFlexGrow, flexBasis: 0 }}
-                    className="min-w-0 h-full"
-                  />
-                );
-              })}
-            </motion.div>
-          );
-        })}
+                  return (
+                    <motion.div
+                      key={item.id}
+                      layout
+                      transition={{
+                        type: "spring",
+                        stiffness: 260,
+                        damping: 28,
+                      }}
+                      style={{ flexGrow: cardFlexGrow, flexBasis: 0 }}
+                      className="min-w-0 h-full"
+                    >
+                      <StaggerItem className="w-full h-full">
+                        <PortfolioCard
+                          item={item}
+                          isExpanded={isExpanded}
+                          isShrunk={isShrunk}
+                          onToggle={() => handleSelectCard(item.id)}
+                          className="w-full h-full"
+                        />
+                      </StaggerItem>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            );
+          })}
+        </StaggerContainer>
       </div>
     </LayoutGroup>
   );
