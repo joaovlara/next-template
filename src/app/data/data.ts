@@ -1,17 +1,4 @@
-import {
-  FaReact,
-  FaNodeJs,
-  FaJs,
-  FaHtml5,
-  FaCss3Alt,
-  FaLinkedin,
-  FaGithub,
-  FaInstagram,
-  FaWhatsapp,
-  FaAws,
-  FaPenNib,
-} from "react-icons/fa";
-import { SiTailwindcss, SiNextdotjs, SiH3 } from "react-icons/si";
+import { FaLinkedin, FaGithub, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 import type {
   PortfolioItem,
