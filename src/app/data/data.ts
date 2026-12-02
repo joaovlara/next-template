@@ -13,6 +13,8 @@ import {
 } from "react-icons/fa";
 import { SiTailwindcss, SiNextdotjs, SiH3 } from "react-icons/si";
 
+import { PortfolioItem } from "../types/types";
+
 export const infos = {
   nome: "",
   copyright: "",
@@ -224,7 +226,69 @@ export const ServicesData2: ServiceCard2Item = {
   },
 };
 
-export const Portfolio = {};
+export const PortfolioHeaderData = {
+  title: "Lorem Ispulumi",
+  description:
+    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti delectus blanditiis ex obcaecati officiis placeat dolorum nulla t",
+};
+
+export const PortfolioData: PortfolioItem[] = [
+  {
+    id: 1,
+    label: "1 (5 cols)",
+    desktopSpan: "md:col-span-5",
+    category: "Industrial",
+    title: "Project 1",
+    description:
+      "Modernização completa da linha de produção com automação preditiva, reduzindo gargalos operacionais e ampliando a capacidade instalada.",
+    image: "/images/factory.png",
+    link: "https://example.com/project-1",
+  },
+  {
+    id: 2,
+    label: "2 (4 cols)",
+    desktopSpan: "md:col-span-4",
+    category: "Logística",
+    title: "Project 2",
+    description:
+      "Reestruturação da malha de distribuição regional com integração em tempo real e ganho expressivo de eficiência energética.",
+    image: "/images/factory.png",
+    link: "https://example.com/project-2",
+  },
+  {
+    id: 3,
+    label: "3 (3 cols)",
+    desktopSpan: "md:col-span-3",
+    category: "Energia",
+    title: "Project 3",
+    description:
+      "Implementação de matriz limpa e monitoramento contínuo de indicadores ESG em todas as unidades fabris.",
+    image: "/images/factory.png",
+    link: "https://example.com/project-3",
+  },
+  {
+    id: 4,
+    label: "4 (4 cols)",
+    desktopSpan: "md:col-span-4",
+    category: "Tecnologia",
+    title: "Project 4",
+    description:
+      "Plataforma proprietária de gestão operacional conectando chão de fábrica e tomada de decisão executiva.",
+    image: "/images/factory.png",
+    link: "https://example.com/project-4",
+  },
+  {
+    id: 5,
+    label: "5 (8 cols)",
+    desktopSpan: "md:col-span-8",
+    category: "Expansão Global",
+    title: "Project 5",
+    description:
+      "Consolidação de operações internacionais por meio de aquisições estratégicas e padronização de governança.",
+    image: "/images/factory.png",
+    link: "https://example.com/project-5",
+  },
+];
 
 export const CTA = {
   eyebrow: "Vamos criar juntos",
