@@ -37,10 +37,10 @@ export default function Services() {
             dragConstraints={carouselRef}
             className="flex gap-3 w-max"
           >
-            
+
             <CardServices1 onPrev={handlePrev} onNext={handleNext} />
             <CardServices2 onPrev={handlePrev} onNext={handleNext} />
-
+            
           </motion.div>
         </motion.div>
       </FadeUp>
