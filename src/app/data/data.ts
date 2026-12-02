@@ -13,7 +13,11 @@ import {
 } from "react-icons/fa";
 import { SiTailwindcss, SiNextdotjs, SiH3 } from "react-icons/si";
 
-import { PortfolioItem } from "../types/types";
+import type {
+  PortfolioItem,
+  ServiceCardItem,
+  ServiceCard2Item,
+} from "../types/types";
 
 export const infos = {
   nome: "",
@@ -117,54 +121,6 @@ export const AboutData = {
   h3: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im",
   p: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im",
 };
-
-export interface DescriptionContent {
-  before: string;
-  highlight?: string;
-  after?: string;
-}
-
-export interface StatItem {
-  value: string;
-  suffix?: string;
-  label: string;
-}
-
-export interface HighlightStatItem extends StatItem {
-  prefix?: string;
-}
-
-export interface ServiceCardItem {
-  id: number;
-  title: string;
-  description: DescriptionContent;
-  primaryStat: StatItem;
-  secondaryStat: StatItem;
-  highlightStat: HighlightStatItem;
-  activeVerticalBars: number;
-  activeHorizontalBars: number;
-}
-
-export interface ServiceCard2Item {
-  id: number;
-  eyebrow: string;
-  title: string;
-  description: DescriptionContent;
-  topCard: {
-    badge: string;
-    value: string;
-    suffix?: string;
-    label: string;
-    bars: number[];
-  };
-  bottomCard: {
-    value: string;
-    suffix?: string;
-    label: string;
-    activeDots: number;
-    tags: string[];
-  };
-}
 
 export const ServicesData: ServiceCardItem[] = [
   {
