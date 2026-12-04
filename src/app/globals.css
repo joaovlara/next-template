@@ -21,6 +21,7 @@
     scroll-behavior: smooth;
     @apply font-poppins;
   }
+
   h1 {
     @apply font-bakbak text-6xl md:text-7xl lg:text-9xl font-semibold uppercase;
   }
@@ -31,39 +32,17 @@
 
   a,
   button {
-    @apply hover:cursor-pointer transition-colors duration-300 inline-block;
-  }
-
-  /* Container centralizado */
-  .container {
-    @apply max-w-7xl mx-auto px-3 py-1.5;
+    @apply cursor-pointer transition-colors duration-300;
   }
 }
 
+@utility container {
+  @apply max-w-7xl mx-auto px-4;
+}
+
 @layer components {
-  .carousel {
-    @apply flex justify-around gap-6 p-6  overflow-x-auto scrollbar-none;
-  }
-
-  /* Botão padrão */
-  .btn {
-    @apply bg-brand-red hover:bg-white hover:text-black w-full p-3 rounded;
-  }
-
-  .btn-outline {
-    @apply border-2 border-brand-red hover:bg-white hover:text-black w-full p-3 rounded;
-  }
-
-  .item-nav {
-    @apply hover:text-brand-teal;
-  }
-
-  .btn-cta {
-    @apply rounded bg-brand-black text-brand-light p-3 w-full md:min-w-100
-  }
-
-  /* Texto padrão */
-  .text {
+  /* Tipografia */
+  .text-body {
     @apply text-brand-gray leading-relaxed;
   }
 
@@ -72,21 +51,64 @@
   }
 
   .h3-cta {
-    @apply font-bakbak text-4xl md:text-5xl lg:text-7xl font-semibold uppercase
+    @apply font-bakbak text-4xl md:text-5xl lg:text-7xl font-semibold uppercase;
+  }
+
+  /* Navegação & Layout */
+  .item-nav {
+    @apply hover:text-brand-teal;
+  }
+
+  .carousel {
+    @apply flex justify-around gap-6 p-6 overflow-x-auto scrollbar-none;
+  }
+
+  /* Botões */
+  .btn,
+  .btn-outline,
+  .btn-cta {
+    @apply inline-flex items-center justify-center w-full p-3 rounded font-medium;
+  }
+
+  .btn {
+    @apply bg-brand-red text-white hover:bg-white hover:text-black;
+  }
+
+  .btn-outline {
+    @apply border-2 border-brand-red text-white hover:bg-white hover:text-black;
+  }
+
+  .btn-cta {
+    @apply bg-brand-black text-brand-light md:w-auto md:min-w-100;
   }
 
   /* Cards */
-
   .card {
     @apply rounded-2xl shadow-sm bg-white p-3;
   }
+
   .bento-card {
     @apply rounded-2xl p-6 flex items-center justify-center font-bold bg-brand-light;
   }
-}
 
-@layer utilities {
-  .bg-gradient {
-    @apply bg-gradient-to-r;
+  .navbar {
+    @apply h-[10dvh] border-b border-brand-teal/30 flex items-center;
+  }
+
+  .item-nav {
+    @apply font-semibold hover:text-brand-teal;
+  }
+
+  .btn-cta-nav {
+    @apply inline-flex items-center justify-center rounded px-5 py-2.5 font-semibold bg-brand-teal text-brand-dark hover:bg-white hover:text-black;
+  }
+
+  /* Drawer Mobile */
+  .drawer-overlay {
+    @apply fixed inset-0 bg-black/60 z-40 transition-opacity duration-300;
+  }
+
+  .drawer-panel {
+    @apply fixed top-0 right-0 h-full w-4/5 max-w-xs bg-brand-dark z-50 p-6 flex flex-col justify-between shadow-xl transition-transform duration-300 ease-in-out;
   }
 }

@@ -4,22 +4,21 @@ import Image from "next/image";
 
 export const NavbarDesktop = () => {
   return (
-    <nav className="hidden lg:flex h-[10dvh] border-b border-brand-teal/30">
+    <nav className="navbar hidden lg:flex">
       <div className="container flex justify-between items-center">
-        <Image
-          src="/favicon.ico"
-          alt="Logo" height={60} width={60}
-          className=""
-        />
-        <div className="flex gap-12 font-semibold">
+        <Image src="/favicon.ico" alt="Logo" height={60} width={60} />
+
+        <div className="flex gap-12">
           {navigation.map((item, index) => (
-            <a key={index} 
-              href={item.href || "#"} className="item-nav">
+            <a key={index} href={item.href || "#"} className="item-nav">
               {item.name}
             </a>
           ))}
         </div>
-        <a className="btn-cta-nav">Fale Conosco</a>
+
+        <a href="#contato" className="btn-cta-nav">
+          Fale Conosco
+        </a>
       </div>
     </nav>
   );
