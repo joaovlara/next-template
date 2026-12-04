@@ -26,7 +26,7 @@ const logosItems = [
 
 const Logos = () => {
   return (
-    <section className="py-3 bg-brand-yellow text-black">
+    <section className="logos-banner">
       <LogoLoop logos={logosItems} />
     </section>
   );
