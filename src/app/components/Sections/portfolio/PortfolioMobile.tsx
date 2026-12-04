@@ -18,10 +18,7 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
   };
 
   return (
-    <StaggerContainer
-      staggerDelay={0.15}
-      className="md:hidden flex flex-col gap-3"
-    >
+    <StaggerContainer staggerDelay={0.15} className="portfolio-mobile-list">
       {items.map((item, index) => {
         const isOpen = activeIndex === index;
 
@@ -40,7 +37,7 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
               aria-expanded={isOpen}
               animate={{ height: isOpen ? 320 : 64 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className={`group relative w-full rounded-2xl overflow-hidden text-left cursor-pointer select-none transition-colors ${
+              className={`portfolio-mobile-item group ${
                 isOpen
                   ? "bg-brand-black"
                   : "bg-brand-light hover:bg-brand-light/90"
@@ -56,12 +53,12 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
                       toggleItem(index);
                     }}
                     aria-label={`Fechar ${item.title}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-red text-brand-light hover:bg-brand-light hover:text-brand-black"
+                    className="portfolio-action-btn h-8 w-8 bg-brand-red text-brand-light hover:bg-brand-light hover:text-brand-black"
                   >
                     <FiX className="text-base" />
                   </button>
                 ) : (
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-black text-brand-light transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand-yellow group-hover:text-brand-black">
+                  <span className="portfolio-action-btn h-8 w-8 bg-brand-black text-brand-light group-hover:scale-110 group-hover:bg-brand-yellow group-hover:text-brand-black">
                     <FiMaximize2 className="text-sm" />
                   </span>
                 )}
@@ -87,7 +84,7 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
                 )}
               </AnimatePresence>
 
-              {/* Conteúdo: título limpo (fechado) -> tag + título + descrição + link à direita (aberto) */}
+              {/* Conteúdo */}
               <div
                 className={`relative z-10 w-full h-full px-5 py-4 flex ${
                   isOpen ? "flex-col justify-end gap-3" : "items-center pr-14"
@@ -96,7 +93,7 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
                 {isOpen ? (
                   <div className="space-y-1.5">
                     {item.category && (
-                      <span className="inline-block rounded-full bg-brand-yellow px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-black">
+                      <span className="pill-tag bg-brand-yellow text-brand-black py-0.5 px-2.5 text-[10px]">
                         {item.category}
                       </span>
                     )}
@@ -119,13 +116,13 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
                   </motion.h3>
                 )}
 
-                {/* Descrição e botão alinhado no canto inferior direito */}
+                {/* Descrição e botão */}
                 <AnimatePresence>
                   {isOpen && (
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.2, delay: 0.08 }}
                       className="flex flex-col gap-3"
                     >
@@ -141,7 +138,7 @@ export function PortfolioMobile({ items }: PortfolioMobileProps) {
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Abrir ${item.title} em nova aba`}
-                        className="inline-flex self-end items-center gap-2 rounded-full bg-brand-yellow px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-black hover:bg-brand-light"
+                        className="pill-tag self-end gap-2 bg-brand-yellow px-4 py-2 text-xs text-brand-black hover:bg-brand-light"
                       >
                         Ver projeto
                         <FiExternalLink className="text-sm" />
