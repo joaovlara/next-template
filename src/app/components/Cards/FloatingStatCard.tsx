@@ -13,14 +13,6 @@ interface FloatingStatCardProps {
   children: React.ReactNode;
 }
 
-const VARIANT_STYLES: Record<StatCardVariant, string> = {
-  light: "bg-brand-light text-brand-black",
-  yellow: "bg-brand-yellow text-brand-black",
-  dark: "bg-brand-dark text-brand-light",
-  teal: "bg-brand-teal text-brand-black",
-  red: "bg-brand-red text-brand-light",
-};
-
 const TILT_STYLES: Record<StatCardTilt, string> = {
   left: "-rotate-2 sm:-rotate-3",
   right: "rotate-2",
@@ -41,15 +33,13 @@ export const FloatingStatCard: React.FC<FloatingStatCardProps> = ({
   children,
 }) => {
   return (
-    <div className={`relative ${TILT_STYLES[tilt]} ${className}`}>
+    <div className={`relative ${TILT_STYLES[tilt]} ${className}`.trim()}>
       {/* Camada de sombra sólida deslocada */}
-      <div
-        className={`absolute ${SHADOW_STYLES[shadowOffset]} h-full w-full rounded-2xl bg-brand-black`}
-      />
+      <div className={`floating-stat-shadow ${SHADOW_STYLES[shadowOffset]}`} />
 
       {/* Superfície do card */}
       <div
-        className={`relative rounded-2xl p-5 shadow-lg ${VARIANT_STYLES[variant]} ${innerClassName}`}
+        className={`floating-stat-surface card-${variant} ${innerClassName}`.trim()}
       >
         {children}
       </div>

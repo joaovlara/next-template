@@ -17,17 +17,15 @@ const CardServices2: React.FC<CardServices2Props> = ({ onPrev, onNext }) => {
   const { eyebrow, title, description, topCard, bottomCard } = ServicesData2;
 
   return (
-    <section className="card relative overflow-hidden bg-brand-red text-brand-light w-[90vw] md:w-[70vw] md:min-h-125 shrink-0 p-6 sm:p-8 md:p-12 flex flex-col lg:flex-row justify-between gap-10 select-none">
+    <section className="service-slide card-red flex flex-col lg:flex-row justify-between gap-10">
       {/* Coluna Esquerda */}
       <div className="lg:w-1/2 flex flex-col justify-between gap-8">
         <div>
-          <span className="inline-block mb-3 rounded-full bg-brand-black px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand-light">
+          <span className="pill-tag mb-3 bg-brand-black text-brand-light tracking-widest">
             {eyebrow}
           </span>
 
-          <h2 className="font-bakbak text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.95] tracking-tight text-brand-light whitespace-pre-line">
-            {title}
-          </h2>
+          <h2 className="service-slide-title">{title}</h2>
 
           <p className="mt-5 text-sm sm:text-base leading-relaxed text-brand-light/90">
             {description.before}

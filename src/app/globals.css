@@ -212,4 +212,84 @@
   .about-content {
     @apply flex flex-col md:flex-row items-center justify-between gap-8 pt-8 md:pt-12;
   }
+
+  /* Cards Base & Variantes de Cor */
+  .card {
+    @apply rounded-2xl shadow-sm p-3;
+  }
+
+  .card-black {
+    @apply bg-brand-black text-brand-light;
+  }
+  .card-dark {
+    @apply bg-brand-dark text-brand-light;
+  }
+  .card-gray {
+    @apply bg-brand-gray text-brand-black;
+  }
+  .card-light {
+    @apply bg-brand-light text-brand-black;
+  }
+  .card-yellow {
+    @apply bg-brand-yellow text-brand-black;
+  }
+  .card-orange {
+    @apply bg-brand-orange text-brand-black;
+  }
+  .card-red {
+    @apply bg-brand-red text-brand-light;
+  }
+  .card-teal {
+    @apply bg-brand-teal text-brand-black;
+  }
+
+  /* Pill / Eyebrow Tag */
+  .pill-tag {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
+  }
+
+  /* Controles de Carrossel */
+  .ctrl-btn {
+    @apply flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300;
+  }
+
+  .ctrl-btn-dark-prev {
+    @apply border border-brand-light/40 text-brand-light hover:bg-brand-light hover:text-brand-black;
+  }
+  .ctrl-btn-dark-next {
+    @apply bg-brand-red text-brand-light hover:bg-brand-orange;
+  }
+  .ctrl-btn-red-prev {
+    @apply border border-brand-light/60 text-brand-light hover:bg-brand-light hover:text-brand-black;
+  }
+  .ctrl-btn-red-next {
+    @apply bg-brand-black text-brand-light hover:bg-brand-light hover:text-brand-black;
+  }
+
+  /* Slides de Serviços (CardServices1 & CardServices2) */
+  .service-slide {
+    @apply relative overflow-hidden rounded-2xl shadow-sm w-[90vw] md:w-[70vw] md:min-h-125 shrink-0 p-6 sm:p-8 md:p-12 select-none;
+  }
+
+  .service-slide-title {
+    @apply font-bakbak text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.95] tracking-tight text-brand-light whitespace-pre-line;
+  }
+
+  /* Floating Stat Cards */
+  .floating-stat-shadow {
+    @apply absolute h-full w-full rounded-2xl bg-brand-black;
+  }
+
+  .floating-stat-surface {
+    @apply relative rounded-2xl p-5 shadow-lg;
+  }
+
+  /* Portfolio Bento Card */
+  .portfolio-card {
+    @apply relative block overflow-hidden rounded-2xl text-left select-none cursor-pointer bg-brand-dark;
+  }
+
+  .portfolio-action-btn {
+    @apply flex items-center justify-center rounded-full transition-all duration-300;
+  }
 }
