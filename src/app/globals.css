@@ -326,4 +326,33 @@
   .portfolio-mobile-item {
     @apply relative w-full rounded-2xl overflow-hidden text-left cursor-pointer select-none transition-colors;
   }
+
+  /* CTA Section */
+  .cta-card {
+    @apply rounded-3xl p-6 md:p-10 lg:p-12 text-brand-dark;
+  }
+
+  .cta-header {
+    @apply grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end;
+  }
+
+  .cta-eyebrow {
+    @apply text-xs md:text-sm tracking-[0.28em] uppercase font-medium;
+  }
+
+  .cta-title {
+    @apply font-bakbak uppercase leading-[0.9] text-5xl sm:text-6xl md:text-7xl lg:text-8xl;
+  }
+
+  .cta-label {
+    @apply text-xs tracking-[0.24em] uppercase font-medium text-brand-dark/80;
+  }
+
+  .cta-footer-grid {
+    @apply grid gap-8 md:grid-cols-3 text-base;
+  }
+
+  .btn-cta {
+    @apply inline-flex items-center gap-4 rounded-full bg-brand-dark text-brand-light px-8 py-4 md:px-10 md:py-5 text-base md:text-lg font-semibold uppercase tracking-wider hover:bg-brand-black active:scale-95 transition-all;
+  }
 }
