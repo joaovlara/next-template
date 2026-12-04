@@ -14,7 +14,7 @@ export function HeroSocials({
     <StaggerContainer
       startDelay={delay}
       staggerDelay={staggerDelay}
-      className="flex flex-row md:flex-col py-6 gap-3 md:gap-9 text-lg md:text-2xl pr-6 md:pr-15"
+      className="hero-socials"
     >
       {HeroData.social.map((item) => {
         const Icon = item.icon;
@@ -26,9 +26,9 @@ export function HeroSocials({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={item.name}
-              className="inline-flex items-center justify-center transition-all duration-200 ease-out hover:scale-[1.15] hover:text-brand-yellow active:scale-95"
+              className="social-icon-link"
             >
-              <Icon className="size-6" />
+              <Icon className="size-6 md:size-7" />
             </a>
           </StaggerItem>
         );

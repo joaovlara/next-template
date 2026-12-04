@@ -160,4 +160,39 @@
   .badge-teal {
     @apply bg-brand-teal text-white;
   }
+
+  .hero-section {
+    @apply min-h-[90dvh] py-8 md:py-12 flex items-center justify-center;
+  }
+
+  .hero-layout {
+    @apply flex flex-col md:flex-row md:items-center gap-8;
+  }
+
+  .hero-subtitle {
+    @apply font-semibold text-2xl md:text-3xl leading-snug;
+  }
+
+  /* Hero Socials & Ícones Interativos */
+  .hero-socials {
+    @apply flex flex-row md:flex-col gap-4 md:gap-8 py-2 md:py-0;
+  }
+
+  .social-icon-link {
+    @apply inline-flex items-center justify-center transition-all duration-200 ease-out hover:scale-115 hover:text-brand-yellow active:scale-95;
+  }
+
+  /* Cards & Variações */
+  .card {
+    @apply rounded-2xl shadow-sm bg-white p-3;
+  }
+
+  .card-hero {
+    @apply rounded-2xl shadow-sm bg-brand-orange min-h-30 px-6 py-4 flex justify-between items-center gap-4;
+  }
+
+  /* Botão Circular de Ação */
+  .btn-circle {
+    @apply inline-flex items-center justify-center rounded-full p-3 text-4xl bg-brand-yellow text-brand-black hover:bg-brand-teal hover:scale-110 hover:rotate-45 active:scale-95 transition-all duration-300 ease-out shrink-0;
+  }
 }
