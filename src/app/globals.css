@@ -292,4 +292,17 @@
   .portfolio-action-btn {
     @apply flex items-center justify-center rounded-full transition-all duration-300;
   }
+
+  /* Secções & Carrossel de Serviços */
+  .section-light-flush {
+    @apply bg-brand-light text-brand-dark pb-12 md:pb-20;
+  }
+
+  .services-carousel {
+    @apply overflow-hidden cursor-grab active:cursor-grabbing rounded-2xl;
+  }
+
+  .services-track {
+    @apply flex gap-3 md:gap-5 w-max;
+  }
 }

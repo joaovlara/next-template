@@ -24,23 +24,19 @@ export default function Services() {
   };
 
   return (
-    <section className="bg-brand-light text-black">
-      <FadeUp className="container px-3 pb-9">
-        <motion.div
-          ref={carouselRef}
-          className="overflow-hidden cursor-grab active:cursor-grabbing"
-        >
+    <section className="section-light-flush">
+      <FadeUp className="container">
+        <motion.div ref={carouselRef} className="services-carousel">
           <motion.div
             ref={trackRef}
             style={{ x }}
             drag="x"
             dragConstraints={carouselRef}
-            className="flex gap-3 w-max"
+            dragElastic={0.08}
+            className="services-track"
           >
-
             <CardServices1 onPrev={handlePrev} onNext={handleNext} />
             <CardServices2 onPrev={handlePrev} onNext={handleNext} />
-            
           </motion.div>
         </motion.div>
       </FadeUp>
