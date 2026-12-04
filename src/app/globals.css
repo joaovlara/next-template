@@ -41,7 +41,9 @@
 }
 
 @layer components {
-  /* Tipografia */
+  /* ==========================================================================
+     1. TIPOGRAFIA & ESTRUTURAS GLOBAIS
+     ========================================================================== */
   .text-body {
     @apply text-brand-gray leading-relaxed;
   }
@@ -50,23 +52,40 @@
     @apply text-sm text-brand-gray italic;
   }
 
-  .h3-cta {
-    @apply font-bakbak text-4xl md:text-5xl lg:text-7xl font-semibold uppercase;
+  .divider {
+    @apply my-10 border-t border-brand-gray/30;
   }
 
-  /* Navegação & Layout */
-  .item-nav {
-    @apply hover:text-brand-teal;
+  .section-title {
+    @apply font-bakbak text-4xl md:text-6xl font-bold uppercase;
   }
 
-  .carousel {
-    @apply flex justify-around gap-6 p-6 overflow-x-auto scrollbar-none;
+  .section-subtitle {
+    @apply font-bakbak text-2xl md:text-4xl font-semibold mb-4;
   }
 
-  /* Botões */
+  /* Fundos de Secção */
+  .section-light {
+    @apply py-12 md:py-20 bg-brand-light text-brand-dark;
+  }
+
+  .section-light-flush {
+    @apply bg-brand-light text-brand-dark pb-12 md:pb-20;
+  }
+
+  .section-orange {
+    @apply py-12 md:py-20 bg-brand-orange text-brand-black;
+  }
+
+  .logos-banner {
+    @apply py-3 md:py-4 bg-brand-yellow text-brand-black overflow-hidden;
+  }
+
+  /* ==========================================================================
+     2. BOTÕES, BADGES & CONTROLES
+     ========================================================================== */
   .btn,
-  .btn-outline,
-  .btn-cta {
+  .btn-outline {
     @apply inline-flex items-center justify-center w-full p-3 rounded font-medium;
   }
 
@@ -78,19 +97,73 @@
     @apply border-2 border-brand-red text-white hover:bg-white hover:text-black;
   }
 
+  .btn-cta-nav {
+    @apply inline-flex items-center justify-center rounded px-5 py-2.5 font-semibold bg-brand-teal text-brand-dark hover:bg-white hover:text-black;
+  }
+
   .btn-cta {
-    @apply bg-brand-black text-brand-light md:w-auto md:min-w-100;
+    @apply inline-flex items-center gap-4 rounded-full bg-brand-dark text-brand-light px-8 py-4 md:px-10 md:py-5 text-base md:text-lg font-semibold uppercase tracking-wider hover:bg-brand-black active:scale-95 transition-all;
   }
 
-  /* Cards */
-  .card {
-    @apply rounded-2xl shadow-sm bg-white p-3;
+  .btn-circle {
+    @apply inline-flex items-center justify-center rounded-full p-3 text-4xl bg-brand-yellow text-brand-black hover:bg-brand-teal hover:scale-110 hover:rotate-45 active:scale-95 transition-all duration-300 ease-out shrink-0;
   }
 
-  .bento-card {
-    @apply rounded-2xl p-6 flex items-center justify-center font-bold bg-brand-light;
+  /* Badges & Pills */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full py-2 px-3 text-sm font-semibold;
   }
 
+  .badge-black {
+    @apply bg-brand-black text-white;
+  }
+  .badge-dark {
+    @apply bg-brand-dark text-white;
+  }
+  .badge-gray {
+    @apply bg-brand-gray text-brand-black;
+  }
+  .badge-light {
+    @apply bg-brand-light text-brand-black;
+  }
+  .badge-yellow {
+    @apply bg-brand-yellow text-brand-black;
+  }
+  .badge-orange {
+    @apply bg-brand-orange text-white;
+  }
+  .badge-red {
+    @apply bg-brand-red text-white;
+  }
+  .badge-teal {
+    @apply bg-brand-teal text-white;
+  }
+
+  .pill-tag {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
+  }
+
+  /* Controles de Carrossel */
+  .ctrl-btn {
+    @apply flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300;
+  }
+
+  .ctrl-btn-dark-prev {
+    @apply border border-brand-light/40 text-brand-light hover:bg-brand-light hover:text-brand-black;
+  }
+  .ctrl-btn-dark-next {
+    @apply bg-brand-red text-brand-light hover:bg-brand-orange;
+  }
+  .ctrl-btn-red-prev {
+    @apply border border-brand-light/60 text-brand-light hover:bg-brand-light hover:text-brand-black;
+  }
+  .ctrl-btn-red-next {
+    @apply bg-brand-black text-brand-light hover:bg-brand-light hover:text-brand-black;
+  }
+
+  /* ==========================================================================
+     3. NAVEGAÇÃO & FOOTER
+     ========================================================================== */
   .navbar {
     @apply h-[10dvh] border-b border-brand-teal/30 flex items-center;
   }
@@ -99,11 +172,6 @@
     @apply font-semibold hover:text-brand-teal;
   }
 
-  .btn-cta-nav {
-    @apply inline-flex items-center justify-center rounded px-5 py-2.5 font-semibold bg-brand-teal text-brand-dark hover:bg-white hover:text-black;
-  }
-
-  /* Drawer Mobile */
   .drawer-overlay {
     @apply fixed inset-0 bg-black/60 z-40 transition-opacity duration-300;
   }
@@ -111,12 +179,7 @@
   .drawer-panel {
     @apply fixed top-0 right-0 h-full w-4/5 max-w-xs bg-brand-dark z-50 p-6 flex flex-col justify-between shadow-xl transition-transform duration-300 ease-in-out;
   }
-  /* Divisores & Estruturas */
-  .divider {
-    @apply my-10 border-t border-brand-gray/30;
-  }
 
-  /* Footer */
   .footer-top {
     @apply flex flex-col items-center text-center md:flex-row md:justify-between md:text-left gap-8;
   }
@@ -124,96 +187,10 @@
   .footer-bottom {
     @apply flex flex-col-reverse sm:flex-row items-center justify-between gap-4 text-center sm:text-left;
   }
-  /* Badges */
-  .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full py-2 px-3 text-sm font-semibold;
-  }
 
-  .badge-black {
-    @apply bg-brand-black text-white;
-  }
-
-  .badge-dark {
-    @apply bg-brand-dark text-white;
-  }
-
-  .badge-gray {
-    @apply bg-brand-gray text-brand-black; /* Ajustado para melhor contraste no fundo cinza claro (#cdcdcd) */
-  }
-
-  .badge-light {
-    @apply bg-brand-light text-brand-black;
-  }
-
-  .badge-yellow {
-    @apply bg-brand-yellow text-brand-black;
-  }
-
-  .badge-orange {
-    @apply bg-brand-orange text-white;
-  }
-
-  .badge-red {
-    @apply bg-brand-red text-white;
-  }
-
-  .badge-teal {
-    @apply bg-brand-teal text-white;
-  }
-
-  .hero-section {
-    @apply min-h-[90dvh] py-8 md:py-12 flex items-center justify-center;
-  }
-
-  .hero-layout {
-    @apply flex flex-col md:flex-row md:items-center gap-8;
-  }
-
-  .hero-subtitle {
-    @apply font-semibold text-2xl md:text-3xl leading-snug;
-  }
-
-  /* Hero Socials & Ícones Interativos */
-  .hero-socials {
-    @apply flex flex-row md:flex-col gap-4 md:gap-8 py-2 md:py-0;
-  }
-
-  .social-icon-link {
-    @apply inline-flex items-center justify-center transition-all duration-200 ease-out hover:scale-115 hover:text-brand-yellow active:scale-95;
-  }
-
-  /* Cards & Variações */
-  .card {
-    @apply rounded-2xl shadow-sm bg-white p-3;
-  }
-
-  .card-hero {
-    @apply rounded-2xl shadow-sm bg-brand-orange min-h-30 px-6 py-4 flex justify-between items-center gap-4;
-  }
-
-  /* Botão Circular de Ação */
-  .btn-circle {
-    @apply inline-flex items-center justify-center rounded-full p-3 text-4xl bg-brand-yellow text-brand-black hover:bg-brand-teal hover:scale-110 hover:rotate-45 active:scale-95 transition-all duration-300 ease-out shrink-0;
-  }
-  /* Secções & Tipografia de Destaque */
-  .section-light {
-    @apply py-12 md:py-20 bg-brand-light text-brand-dark;
-  }
-
-  .section-title {
-    @apply font-bakbak text-4xl md:text-6xl font-bold uppercase;
-  }
-
-  .section-subtitle {
-    @apply font-bakbak text-2xl md:text-4xl font-semibold mb-4;
-  }
-
-  /* About */
-  .about-content {
-    @apply flex flex-col md:flex-row items-center justify-between gap-8 pt-8 md:pt-12;
-  }
-
-  /* Cards Base & Variantes de Cor */
+  /* ==========================================================================
+     4. CARDS BASE & VARIANTES DE COR
+     ========================================================================== */
   .card {
     @apply rounded-2xl shadow-sm p-3;
   }
@@ -243,59 +220,38 @@
     @apply bg-brand-teal text-brand-black;
   }
 
-  /* Pill / Eyebrow Tag */
-  .pill-tag {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
+  /* ==========================================================================
+     5. SECÇÃO HERO
+     ========================================================================== */
+  .hero-section {
+    @apply min-h-[90dvh] py-8 md:py-12 flex items-center justify-center;
   }
 
-  /* Controles de Carrossel */
-  .ctrl-btn {
-    @apply flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300;
+  .hero-layout {
+    @apply flex flex-col md:flex-row md:items-center gap-8;
   }
 
-  .ctrl-btn-dark-prev {
-    @apply border border-brand-light/40 text-brand-light hover:bg-brand-light hover:text-brand-black;
-  }
-  .ctrl-btn-dark-next {
-    @apply bg-brand-red text-brand-light hover:bg-brand-orange;
-  }
-  .ctrl-btn-red-prev {
-    @apply border border-brand-light/60 text-brand-light hover:bg-brand-light hover:text-brand-black;
-  }
-  .ctrl-btn-red-next {
-    @apply bg-brand-black text-brand-light hover:bg-brand-light hover:text-brand-black;
+  .hero-subtitle {
+    @apply font-semibold text-2xl md:text-3xl leading-snug;
   }
 
-  /* Slides de Serviços (CardServices1 & CardServices2) */
-  .service-slide {
-    @apply relative overflow-hidden rounded-2xl shadow-sm w-[90vw] md:w-[70vw] md:min-h-125 shrink-0 p-6 sm:p-8 md:p-12 select-none;
+  .hero-socials {
+    @apply flex flex-row md:flex-col gap-4 md:gap-8 py-2 md:py-0;
   }
 
-  .service-slide-title {
-    @apply font-bakbak text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.95] tracking-tight text-brand-light whitespace-pre-line;
+  .social-icon-link {
+    @apply inline-flex items-center justify-center transition-all duration-200 ease-out hover:scale-115 hover:text-brand-yellow active:scale-95;
   }
 
-  /* Floating Stat Cards */
-  .floating-stat-shadow {
-    @apply absolute h-full w-full rounded-2xl bg-brand-black;
+  .card-hero {
+    @apply rounded-2xl shadow-sm bg-brand-orange min-h-30 px-6 py-4 flex justify-between items-center gap-4;
   }
 
-  .floating-stat-surface {
-    @apply relative rounded-2xl p-5 shadow-lg;
-  }
-
-  /* Portfolio Bento Card */
-  .portfolio-card {
-    @apply relative block overflow-hidden rounded-2xl text-left select-none cursor-pointer bg-brand-dark;
-  }
-
-  .portfolio-action-btn {
-    @apply flex items-center justify-center rounded-full transition-all duration-300;
-  }
-
-  /* Secções & Carrossel de Serviços */
-  .section-light-flush {
-    @apply bg-brand-light text-brand-dark pb-12 md:pb-20;
+  /* ==========================================================================
+     6. SECÇÃO ABOUT & SERVICES
+     ========================================================================== */
+  .about-content {
+    @apply flex flex-col md:flex-row items-center justify-between gap-8 pt-8 md:pt-12;
   }
 
   .services-carousel {
@@ -305,12 +261,26 @@
   .services-track {
     @apply flex gap-3 md:gap-5 w-max;
   }
-  /* Secções */
-  .section-orange {
-    @apply py-12 md:py-20 bg-brand-orange text-brand-black;
+
+  .service-slide {
+    @apply relative overflow-hidden rounded-2xl shadow-sm w-[90vw] md:w-[70vw] md:min-h-125 shrink-0 p-6 sm:p-8 md:p-12 select-none;
   }
 
-  /* Portfolio Desktop & Mobile */
+  .service-slide-title {
+    @apply font-bakbak text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.95] tracking-tight text-brand-light whitespace-pre-line;
+  }
+
+  .floating-stat-shadow {
+    @apply absolute h-full w-full rounded-2xl bg-brand-black;
+  }
+
+  .floating-stat-surface {
+    @apply relative rounded-2xl p-5 shadow-lg;
+  }
+
+  /* ==========================================================================
+     7. SECÇÃO PORTFOLIO
+     ========================================================================== */
   .portfolio-desktop-grid {
     @apply flex flex-col gap-4 w-full h-full;
   }
@@ -327,7 +297,17 @@
     @apply relative w-full rounded-2xl overflow-hidden text-left cursor-pointer select-none transition-colors;
   }
 
-  /* CTA Section */
+  .portfolio-card {
+    @apply relative block overflow-hidden rounded-2xl text-left select-none cursor-pointer bg-brand-dark;
+  }
+
+  .portfolio-action-btn {
+    @apply flex items-center justify-center rounded-full transition-all duration-300;
+  }
+
+  /* ==========================================================================
+     8. SECÇÃO CTA
+     ========================================================================== */
   .cta-card {
     @apply rounded-3xl p-6 md:p-10 lg:p-12 text-brand-dark;
   }
@@ -350,13 +330,5 @@
 
   .cta-footer-grid {
     @apply grid gap-8 md:grid-cols-3 text-base;
-  }
-
-  .btn-cta {
-    @apply inline-flex items-center gap-4 rounded-full bg-brand-dark text-brand-light px-8 py-4 md:px-10 md:py-5 text-base md:text-lg font-semibold uppercase tracking-wider hover:bg-brand-black active:scale-95 transition-all;
-  }
-  /* Faixa de Logos / Tecnologias */
-  .logos-banner {
-    @apply py-3 md:py-4 bg-brand-yellow text-brand-black overflow-hidden;
   }
 }
