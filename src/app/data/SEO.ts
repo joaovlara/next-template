@@ -12,15 +12,28 @@
 import type { Metadata } from "next";
 
 // Variáveis globais
-const url = "url";
-const title = "Titulo";
-const description = "Descrição";
+const url = "https://seudominio.com";
+const title = "code.JOTA";
+const description =
+  "Criamos sites, landing pages e portfólios que unem design, tecnologia e estratégia para converter visitas em contatos. Peça seu orçamento.";
 const image = `${url}/preview.jpg`;
 
 export const seoConfig: Metadata = {
   title,
   description,
-  keywords: ["Next.js", "ReactJs", "TailwindCSS"],
+  keywords: [
+    "criação de sites",
+    "desenvolvimento de websites",
+    "landing page",
+    "web design",
+    "site institucional",
+    "site comercial",
+    "portfólio online",
+    "auditoria de SEO",
+    "hospedagem de sites",
+    "agência de desenvolvimento web",
+    "presença digital",
+  ],
   alternates: {
     canonical: url,
   },
