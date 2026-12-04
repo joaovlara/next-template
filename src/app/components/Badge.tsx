@@ -10,17 +10,6 @@ type BadgeVariant =
   | "red"
   | "teal";
 
-const variantStyles: Record<BadgeVariant, string> = {
-  black: "bg-brand-black text-white",
-  dark: "bg-brand-dark text-white",
-  gray: "bg-brand-gray text-white",
-  light: "bg-brand-light text-brand-black",
-  yellow: "bg-brand-yellow text-brand-black",
-  orange: "bg-brand-orange text-white",
-  red: "bg-brand-red text-white",
-  teal: "bg-brand-teal text-white",
-};
-
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   text?: string;
   children?: ReactNode;
@@ -37,7 +26,7 @@ const Badge = ({
 }: BadgeProps) => {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-4xl py-2 px-3 text-sm font-semibold ${variantStyles[variant]} ${className}`.trim()}
+      className={`badge badge-${variant} ${className}`.trim()}
       {...props}
     >
       {children ?? text}

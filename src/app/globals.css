@@ -124,4 +124,40 @@
   .footer-bottom {
     @apply flex flex-col-reverse sm:flex-row items-center justify-between gap-4 text-center sm:text-left;
   }
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full py-2 px-3 text-sm font-semibold;
+  }
+
+  .badge-black {
+    @apply bg-brand-black text-white;
+  }
+
+  .badge-dark {
+    @apply bg-brand-dark text-white;
+  }
+
+  .badge-gray {
+    @apply bg-brand-gray text-brand-black; /* Ajustado para melhor contraste no fundo cinza claro (#cdcdcd) */
+  }
+
+  .badge-light {
+    @apply bg-brand-light text-brand-black;
+  }
+
+  .badge-yellow {
+    @apply bg-brand-yellow text-brand-black;
+  }
+
+  .badge-orange {
+    @apply bg-brand-orange text-white;
+  }
+
+  .badge-red {
+    @apply bg-brand-red text-white;
+  }
+
+  .badge-teal {
+    @apply bg-brand-teal text-white;
+  }
 }
