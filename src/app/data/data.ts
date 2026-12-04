@@ -1,10 +1,6 @@
 import { FaLinkedin, FaGithub, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
-import type {
-  PortfolioItem,
-  ServiceCardItem,
-  ServiceCard2Item,
-} from "../types/types";
+import type { PortfolioItem, ServiceCardItem, ServiceCard2Item } from "../types/types";
 
 export const infos = {
   nome: "",
@@ -58,13 +54,12 @@ export const navigation = [
   { name: "Contato", href: "#contact" },
 ];
 
-/* ----------- Home ----------- */
-
 export const HeroData = {
-  h1: "Lorem ipsulume dotr sithe dotmetsas dotmetsas",
-  cardText: "Lorem ipsum dolor sit amet",
-  description:
-    "Lorem ipsulume dotr sithe dotmetsas ipsulume dotr sithe dotmetsas",
+
+  h1: "Sites *modernos* para marcas *modernas*",
+  cardText: "Peça seu orçamento",
+  description: "Websites que unem design, tecnologia e estratégia para transformar sua presença digital",
+  
   social: [
     {
       name: "GitHub",
@@ -80,62 +75,62 @@ export const HeroData = {
 };
 
 export const HighlightsData = {
-  h2: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis remim.",
+  h2: "Landing pages, sites e portfólios feitos para converter visitas em contatos.",
   cards: [
     {
       id: 1,
       variant: "yellow" as const,
-      title: "Lorem Ipsum",
-      text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.",
+      title: "Tudo em um só lugar.",
+      text: "Design, desenvolvimento, SEO e hospedagem com uma equipe só, do conceito à publicação.",
     },
     {
       id: 2,
       variant: "teal" as const,
-      title: "Dolor Sit",
-      text: "Incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.",
+      title: "Feito para o seu negócio",
+      text: "Entendemos seu público e o que o site precisa fazer por você antes de desenhar a primeira tela.",
     },
     {
       id: 3,
       variant: "orange" as const,
-      title: "Amet Consectetur",
-      text: "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure.",
+      title: "Rápido e sem complicação",
+      text: "Projetos únicos e personalizados ou templates e pacotes para quando a agilidade conta.",
     },
   ],
 };
 
 export const AboutData = {
-  h2: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis remim.",
-  h3: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im",
-  p: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporisrem im",
+  h2: "Design, código e estratégia para quem quer mais do que estar online.",
+  h3: "Criamos, publicamos e fazemos crescer a presença digital da sua marca.",
+  p: "Somos uma agência com 3 anos de experiência em desenvolvimento web, front-end e web design. Temos prática em times, produtos e projetos digitais de diferentes escalas, e atendemos autônomos, startups, empresas e agências.",
 };
 
 export const ServicesData: ServiceCardItem[] = [
   {
     id: 1,
-    title: "INVESTMENT\nRETURNS",
+    title: "SITES E\nPÁGINAS",
     description: {
       before:
-        "Despite the challenges of an increasingly complex global economy, private equity continues to deliver strong returns. ",
+        "Landing pages, portfólios, sites comerciais e institucionais criados com identidade visual própria. ",
       highlight:
-        "Over the past five years, the average annual return on private equity investments has outperformed traditional asset classes.",
+        "Cada projeto nasce do seu negócio, do seu público e do que o site precisa fazer por você.",
       after:
-        " Looking forward, the focus on value creation through operational improvements, coupled with strategic exits, is likely to sustain attractive returns for investors.",
+        " Trabalhamos com projetos únicos e personalizados ou com templates e pacotes, quando você precisa de agilidade.",
     },
     primaryStat: {
-      value: "60",
-      suffix: "%",
-      label: "of\nInvestor",
+      value: "3",
+      suffix: "+",
+      label: "Anos de\nExperiência",
     },
     secondaryStat: {
-      value: "15",
-      suffix: ".8%",
-      label: "Average\nAnnual Returns",
+      value: "4",
+      suffix: "",
+      label: "Perfis de\nClientes",
     },
     highlightStat: {
-      prefix: "USD",
-      value: "4",
-      suffix: "b",
-      label: "Amount\nInvested",
+      prefix: "",
+      value: "5",
+      suffix: "",
+      label: "Etapas do\nConceito ao Alcance",
     },
     activeVerticalBars: 5,
     activeHorizontalBars: 7,
@@ -144,35 +139,35 @@ export const ServicesData: ServiceCardItem[] = [
 
 export const ServicesData2: ServiceCard2Item = {
   id: 2,
-  eyebrow: "VALUE CREATION",
-  title: "STRATEGIC\nGROWTH",
+  eyebrow: "DEPOIS DO LANÇAMENTO",
+  title: "APOIO E\nCRESCIMENTO",
   description: {
     before:
-      "Beyond capital injection, we partner directly with leadership teams to modernize operations and unlock new markets. ",
+      "Cuidamos do que vem depois do lançamento: ajustes, auditoria de SEO, hospedagem e gerenciamento de domínio. ",
     highlight:
-      "Hands-on governance and targeted bolt-on acquisitions accelerate sustainable EBITDA expansion",
-    after: " across every stage of the holding period.",
+      "Assim o site continua rápido, atualizado e fácil de ser encontrado",
+    after: ", sem que você precise se preocupar com a parte técnica.",
   },
   topCard: {
-    badge: "PERFORMANCE",
-    value: "3.4",
-    suffix: "x",
-    label: "Average\nExit Multiple",
+    badge: "SEO",
+    value: "2",
+    suffix: "",
+    label: "Formatos:\nSob Medida\nou Pacote",
     bars: [35, 50, 45, 70, 60, 85, 100],
   },
   bottomCard: {
-    value: "94",
+    value: "100",
     suffix: "%",
-    label: "Portfolio\nRetention Rate",
+    label: "Responsivo\nWeb e Mobile",
     activeDots: 11,
-    tags: ["Operational Scale", "M&A Execution", "Global Reach"],
+    tags: ["SEO", "Hospedagem", "Domínio"],
   },
 };
 
 export const PortfolioHeaderData = {
-  title: "Lorem Ispulumi",
+  title: "Trabalho que aparece.",
   description:
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti delectus blanditiis ex obcaecati officiis placeat dolorum nulla t",
+    "Cada entrega combina uma identidade visual própria com uma experiência objetiva e responsiva.",
 };
 
 export const PortfolioData: PortfolioItem[] = [
@@ -240,10 +235,10 @@ export const CTA = {
   description:
     "Vamos desenvolver uma presença online clara, memorável e preparada para gerar resultado.",
   buttonText: "Contato",
-  contactLabel: "Envie sua ideia, faça um orçamento",
+  contactLabel: "Envie sua ideia e peça um orçamento",
   socialLabel: "Social",
   supportText:
-    "Design, desenvolvimento, tecnologia e estratégia em uma única experiência.",
+    "Design, desenvolvimento e estratégia em uma única experiência.",
 };
 
 export const Footer = {};
