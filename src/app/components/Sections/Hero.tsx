@@ -21,7 +21,7 @@ export default function Hero() {
 
               <TextType
                 text={HeroData.description}
-                className="md:px-3 text-2xl md:text-3xl md:pt-9"
+                className="md:px-3 font-semibold pb-3 text-2xl md:text-3xl md:pt-9"
               />
             </StaggerItem>
           </StaggerContainer>

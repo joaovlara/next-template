@@ -8,7 +8,7 @@ interface CardHeroProps {
 export function CardHero({ text }: CardHeroProps) {
   return (
     <div className="bg-brand-orange h-30 card flex justify-around items-center">
-      <p className="text-2xl text-black md:text-3xl">{text}</p>
+      <p className="text-2xl max-w-2/3 text-black md:text-3xl">{text}</p>
       <a
         href={infos.wppLink}
         target="_blank"
