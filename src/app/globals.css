@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./variants.css";
 
 @theme {
   /* Fonts */
@@ -64,101 +65,28 @@
     @apply font-bakbak text-2xl md:text-4xl font-semibold mb-4;
   }
 
-  /* Fundos de Secção */
-  .section-light {
-    @apply py-12 md:py-20 bg-brand-light text-brand-dark;
-  }
-
-  .section-light-flush {
-    @apply bg-brand-light text-brand-dark pb-12 md:pb-20;
-  }
-
-  .section-orange {
-    @apply py-12 md:py-20 bg-brand-orange text-brand-black;
-  }
-
-  .logos-banner {
-    @apply py-3 md:py-4 bg-brand-yellow text-brand-black overflow-hidden;
-  }
-
   /* ==========================================================================
-     2. BOTÕES, BADGES & CONTROLES
+     2. ESTRUTURA BASE DE BOTÕES, BADGES & CONTROLOS
      ========================================================================== */
   .btn,
   .btn-outline {
     @apply inline-flex items-center justify-center w-full p-3 rounded font-medium;
   }
 
-  .btn {
-    @apply bg-brand-red text-white hover:bg-white hover:text-black;
-  }
-
-  .btn-outline {
-    @apply border-2 border-brand-red text-white hover:bg-white hover:text-black;
-  }
-
-  .btn-cta-nav {
-    @apply inline-flex items-center justify-center rounded px-5 py-2.5 font-semibold bg-brand-teal text-brand-dark hover:bg-white hover:text-black;
-  }
-
-  .btn-cta {
-    @apply inline-flex items-center gap-4 rounded-full bg-brand-dark text-brand-light px-8 py-4 md:px-10 md:py-5 text-base md:text-lg font-semibold uppercase tracking-wider hover:bg-brand-black active:scale-95 transition-all;
-  }
-
-  .btn-circle {
-    @apply inline-flex items-center justify-center rounded-full p-3 text-4xl bg-brand-yellow text-brand-black hover:bg-brand-teal hover:scale-110 hover:rotate-45 active:scale-95 transition-all duration-300 ease-out shrink-0;
-  }
-
-  /* Badges & Pills */
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-full py-2 px-3 text-sm font-semibold;
-  }
-
-  .badge-black {
-    @apply bg-brand-black text-white;
-  }
-  .badge-dark {
-    @apply bg-brand-dark text-white;
-  }
-  .badge-gray {
-    @apply bg-brand-gray text-brand-black;
-  }
-  .badge-light {
-    @apply bg-brand-light text-brand-black;
-  }
-  .badge-yellow {
-    @apply bg-brand-yellow text-brand-black;
-  }
-  .badge-orange {
-    @apply bg-brand-orange text-white;
-  }
-  .badge-red {
-    @apply bg-brand-red text-white;
-  }
-  .badge-teal {
-    @apply bg-brand-teal text-white;
   }
 
   .pill-tag {
     @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
   }
 
-  /* Controles de Carrossel */
   .ctrl-btn {
     @apply flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300;
   }
 
-  .ctrl-btn-dark-prev {
-    @apply border border-brand-light/40 text-brand-light hover:bg-brand-light hover:text-brand-black;
-  }
-  .ctrl-btn-dark-next {
-    @apply bg-brand-red text-brand-light hover:bg-brand-orange;
-  }
-  .ctrl-btn-red-prev {
-    @apply border border-brand-light/60 text-brand-light hover:bg-brand-light hover:text-brand-black;
-  }
-  .ctrl-btn-red-next {
-    @apply bg-brand-black text-brand-light hover:bg-brand-light hover:text-brand-black;
+  .card {
+    @apply rounded-2xl shadow-sm p-3;
   }
 
   /* ==========================================================================
@@ -189,39 +117,7 @@
   }
 
   /* ==========================================================================
-     4. CARDS BASE & VARIANTES DE COR
-     ========================================================================== */
-  .card {
-    @apply rounded-2xl shadow-sm p-3;
-  }
-
-  .card-black {
-    @apply bg-brand-black text-brand-light;
-  }
-  .card-dark {
-    @apply bg-brand-dark text-brand-light;
-  }
-  .card-gray {
-    @apply bg-brand-gray text-brand-black;
-  }
-  .card-light {
-    @apply bg-brand-light text-brand-black;
-  }
-  .card-yellow {
-    @apply bg-brand-yellow text-brand-black;
-  }
-  .card-orange {
-    @apply bg-brand-orange text-brand-black;
-  }
-  .card-red {
-    @apply bg-brand-red text-brand-light;
-  }
-  .card-teal {
-    @apply bg-brand-teal text-brand-black;
-  }
-
-  /* ==========================================================================
-     5. SECÇÃO HERO
+     4. SECÇÃO HERO
      ========================================================================== */
   .hero-section {
     @apply min-h-[90dvh] py-8 md:py-12 flex items-center justify-center;
@@ -248,7 +144,7 @@
   }
 
   /* ==========================================================================
-     6. SECÇÃO ABOUT & SERVICES
+     5. SECÇÃO ABOUT & SERVICES
      ========================================================================== */
   .about-content {
     @apply flex flex-col md:flex-row items-center justify-between gap-8 pt-8 md:pt-12;
@@ -279,7 +175,7 @@
   }
 
   /* ==========================================================================
-     7. SECÇÃO PORTFOLIO
+     6. SECÇÃO PORTFOLIO
      ========================================================================== */
   .portfolio-desktop-grid {
     @apply flex flex-col gap-4 w-full h-full;
@@ -306,7 +202,7 @@
   }
 
   /* ==========================================================================
-     8. SECÇÃO CTA
+     7. SECÇÃO CTA
      ========================================================================== */
   .cta-card {
     @apply rounded-3xl p-6 md:p-10 lg:p-12 text-brand-dark;
