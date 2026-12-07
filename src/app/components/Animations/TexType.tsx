@@ -19,6 +19,7 @@ interface TextTypeProps {
   cursorBlinkDuration?: number;
   cursorClassName?: string;
   text: string | string[];
+  highlightClassName?: string;
   as?: ElementType;
   typingSpeed?: number;
   initialDelay?: number;
@@ -30,6 +31,34 @@ interface TextTypeProps {
   onSentenceComplete?: (sentence: string, index: number) => void;
   startOnVisible?: boolean;
   reverseMode?: boolean;
+}
+
+interface HighlightRange {
+  start: number;
+  end: number;
+}
+
+function extractPlainAndHighlights(raw: string): {
+  plainText: string;
+  ranges: HighlightRange[];
+} {
+  let plainText = "";
+  const ranges: HighlightRange[] = [];
+  const regex = /\*\*([^*]+)\*\*/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(raw)) !== null) {
+    plainText += raw.slice(lastIndex, match.index);
+    const start = plainText.length;
+    const inner = match[1];
+    plainText += inner;
+    ranges.push({ start, end: plainText.length });
+    lastIndex = regex.lastIndex;
+  }
+
+  plainText += raw.slice(lastIndex);
+  return { plainText, ranges };
 }
 
 const TextType = ({
@@ -47,6 +76,7 @@ const TextType = ({
   cursorClassName = "",
   cursorBlinkDuration = 0.5,
   textColors = [],
+  highlightClassName = "",
   variableSpeed,
   onSentenceComplete,
   startOnVisible = false,
@@ -64,6 +94,70 @@ const TextType = ({
   const textArray = useMemo(
     () => (Array.isArray(text) ? text : [text]),
     [text],
+  );
+
+  const parsedPhrases = useMemo(
+    () => textArray.map((item) => extractPlainAndHighlights(item)),
+    [textArray],
+  );
+
+  const getDisplayRanges = useCallback(
+    (ranges: HighlightRange[], totalLength: number): HighlightRange[] => {
+      if (!reverseMode) return ranges;
+      return [...ranges]
+        .map((range) => ({
+          start: totalLength - range.end,
+          end: totalLength - range.start,
+        }))
+        .sort((a, b) => a.start - b.start);
+    },
+    [reverseMode],
+  );
+
+  const renderHighlightedSlice = useCallback(
+    (shown: string, ranges: HighlightRange[], baseClassName: string) => {
+      const shownLen = shown.length;
+      if (shownLen === 0 || ranges.length === 0) {
+        return <span className={baseClassName}>{shown}</span>;
+      }
+
+      const nodes: React.ReactNode[] = [];
+      let cursor = 0;
+
+      for (const range of ranges) {
+        if (range.start >= shownLen) break;
+        if (range.start > cursor) {
+          nodes.push(
+            <span key={`n-${cursor}`} className={baseClassName}>
+              {shown.slice(cursor, range.start)}
+            </span>,
+          );
+        }
+        const end = Math.min(range.end, shownLen);
+        if (end > range.start) {
+          nodes.push(
+            <span
+              key={`h-${range.start}`}
+              className={`${baseClassName} ${highlightClassName}`.trim()}
+            >
+              {shown.slice(range.start, end)}
+            </span>,
+          );
+        }
+        cursor = Math.max(cursor, end);
+      }
+
+      if (cursor < shownLen) {
+        nodes.push(
+          <span key={`t-${cursor}`} className={baseClassName}>
+            {shown.slice(cursor)}
+          </span>,
+        );
+      }
+
+      return <>{nodes}</>;
+    },
+    [highlightClassName],
   );
 
   const getRandomSpeed = useCallback(() => {
@@ -113,7 +207,8 @@ const TextType = ({
 
     let timeout: ReturnType<typeof setTimeout>;
 
-    const currentText = textArray[currentTextIndex];
+    const currentPhrase = parsedPhrases[currentTextIndex];
+    const currentText = currentPhrase?.plainText || "";
     const processedText = reverseMode
       ? currentText.split("").reverse().join("")
       : currentText;
@@ -127,7 +222,7 @@ const TextType = ({
           }
 
           if (onSentenceComplete) {
-            onSentenceComplete(textArray[currentTextIndex], currentTextIndex);
+            onSentenceComplete(currentText, currentTextIndex);
           }
 
           setCurrentTextIndex((prev) => (prev + 1) % textArray.length);
@@ -178,13 +273,21 @@ const TextType = ({
     initialDelay,
     isVisible,
     reverseMode,
+    parsedPhrases,
     variableSpeed,
     onSentenceComplete,
   ]);
 
+  const activeHighlightRanges = useMemo(() => {
+    const phrase = parsedPhrases[currentTextIndex];
+    if (!phrase) return [];
+    return getDisplayRanges(phrase.ranges, phrase.plainText.length);
+  }, [parsedPhrases, currentTextIndex, getDisplayRanges]);
+
+  const activeTextLength = parsedPhrases[currentTextIndex]?.plainText.length || 0;
+
   const shouldHideCursor =
-    hideCursorWhileTyping &&
-    (currentCharIndex < textArray[currentTextIndex].length || isDeleting);
+    hideCursorWhileTyping && (currentCharIndex < activeTextLength || isDeleting);
 
   return createElement(
     Component,
@@ -197,7 +300,7 @@ const TextType = ({
       className="inline"
       style={{ color: getCurrentTextColor() || "inherit" }}
     >
-      {displayedText}
+      {renderHighlightedSlice(displayedText, activeHighlightRanges, "inline")}
     </span>,
     showCursor && (
       <span
