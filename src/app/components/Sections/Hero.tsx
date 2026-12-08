@@ -3,6 +3,7 @@ import { StaggerContainer, StaggerItem } from "../Animations/Stagger";
 import { HeroSocials } from "./hero/HeroSocials";
 import { CardHero } from "../Cards/CardHero";
 import { HeroData } from "../../data/data";
+import SplitText from "../Animations/SplitText";
 
 export default function Hero() {
   return (
@@ -13,7 +14,7 @@ export default function Hero() {
 
           <StaggerContainer staggerDelay={0.3} className="space-y-9 flex-1">
             <StaggerItem>
-              <h1>{HeroData.h1}</h1>
+              <SplitText textAlign="left" highlightClassName="text-brand-yellow" tag="h1" text={HeroData.h1} />
             </StaggerItem>
 
             <StaggerItem className="grid md:grid-cols-2 gap-8 items-start">

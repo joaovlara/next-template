@@ -75,14 +75,15 @@ const waveEase = (t: number) =>
   1 - Math.cos(t * Math.PI * 1.5) * Math.pow(1 - t, 1.2);
 
 const parseHighlightedText = (input: string): TextSegment[] => {
-  const parts = input.split(/(\*\*[^*]+\*\*)/g);
+  const parts = input.split(/(\*[^*]+\*)/g);
   return parts
     .filter(Boolean)
     .map((part) => {
       const isHighlighted =
-        part.startsWith("**") && part.endsWith("**") && part.length > 4;
+        part.startsWith("*") && part.endsWith("*") && part.length > 2;
+
       return {
-        text: isHighlighted ? part.slice(2, -2) : part,
+        text: isHighlighted ? part.slice(1, -1) : part,
         highlighted: isHighlighted,
       };
     });
@@ -558,7 +559,7 @@ const SplitText = ({
     <Tag
       key={text}
       ref={ref}
-      className={`split-parent inline-block whitespace-normal ${clip ? "overflow-hidden" : "overflow-visible"} ${trigger === "click" ? "cursor-pointer" : ""} ${className}`}
+      className={`split-parent inline-block ${clip ? "overflow-hidden" : "overflow-visible"} whitespace-pre-wrap ${trigger === "click" ? "cursor-pointer" : ""} ${className}`}
       style={{
         textAlign,
         wordWrap: "break-word",

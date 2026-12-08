@@ -44,7 +44,7 @@ function extractPlainAndHighlights(raw: string): {
 } {
   let plainText = "";
   const ranges: HighlightRange[] = [];
-  const regex = /\*\*([^*]+)\*\*/g;
+  const regex = /\*([^*]+)\*/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
