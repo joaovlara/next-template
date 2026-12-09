@@ -1,81 +1,88 @@
 "use client";
 
 import React from "react";
-import { motion, HTMLMotionProps, Variants } from "framer-motion";
+import {
+  FadeDirection,
+  getFadeVariants,
+  getStaggerVariants,
+  motionTags,
+  PolymorphicMotionProps,
+  SemanticTag,
+} from "@lib/motion";
 
-// Variantes do Container (controla o tempo entre os itens)
-const containerVariants = (
-  staggerDelay: number,
-  delayChildren: number,
-): Variants => ({
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: staggerDelay,
-      delayChildren: delayChildren,
-    },
-  },
-});
+// --- STAGGER GROUP ---
 
-// Variantes do Item (animação individual de cada elemento)
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.9,
-      ease: "easeOut",
-    },
-  },
-};
-
-interface StaggerContainerProps extends HTMLMotionProps<"div"> {
-  children: React.ReactNode;
-  staggerDelay?: number; // Intervalo em segundos entre a entrada de cada item (padrão: 0.15s)
-  delayChildren?: number; // Espera em segundos antes de iniciar a sequência (padrão: 0s)
-  once?: boolean; // Anima apenas uma vez ao scrollar
-  viewportAmount?: number; // Quanto da área precisa estar visível para disparar (0 a 1)
-  className?: string;
+interface StaggerGroupOwnProps {
+  staggerDelay?: number;
+  initialDelay?: number;
+  trigger?: "inView" | "mount";
+  once?: boolean;
+  viewportMargin?: string;
 }
 
-export function StaggerContainer({
+export type StaggerGroupProps<T extends SemanticTag = "div"> =
+  PolymorphicMotionProps<T, StaggerGroupOwnProps>;
+
+export function StaggerGroup<T extends SemanticTag = "div">({
+  as,
   children,
-  staggerDelay = 0.2,
-  delayChildren = 0,
+  staggerDelay = 0.1,
+  initialDelay = 0,
+  trigger = "inView",
   once = true,
-  viewportAmount = 0.2,
-  className = "",
+  viewportMargin = "-50px",
+  className,
   ...props
-}: StaggerContainerProps) {
+}: StaggerGroupProps<T>) {
+  const Component = motionTags[as || "div"] as React.ElementType;
+
+  const variants = getStaggerVariants({ staggerDelay, initialDelay });
+
+  const triggerProps =
+    trigger === "mount"
+      ? { animate: "visible" }
+      : { whileInView: "visible", viewport: { once, margin: viewportMargin } };
+
   return (
-    <motion.div
-      variants={containerVariants(staggerDelay, delayChildren)}
+    <Component
+      variants={variants}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once, amount: viewportAmount }}
+      {...triggerProps}
       className={className}
       {...props}
     >
       {children}
-    </motion.div>
+    </Component>
   );
 }
 
-interface StaggerItemProps extends HTMLMotionProps<"div"> {
-  children: React.ReactNode;
-  className?: string;
+// --- STAGGER ITEM ---
+
+interface StaggerItemOwnProps {
+  direction?: FadeDirection;
+  distance?: number;
+  duration?: number;
 }
 
-export function StaggerItem({
+export type StaggerItemProps<T extends SemanticTag = "div"> =
+  PolymorphicMotionProps<T, StaggerItemOwnProps>;
+
+export function StaggerItem<T extends SemanticTag = "div">({
+  as,
   children,
-  className = "",
+  direction = "up",
+  distance = 20,
+  duration = 0.5,
+  className,
   ...props
-}: StaggerItemProps) {
+}: StaggerItemProps<T>) {
+  const Component = motionTags[as || "div"] as React.ElementType;
+
+  const variants = getFadeVariants({ direction, distance, duration });
+
   return (
-    <motion.div variants={itemVariants} className={className} {...props}>
+    <Component variants={variants} className={className} {...props}>
       {children}
-    </motion.div>
+    </Component>
   );
 }

@@ -1,9 +1,13 @@
-import { infos } from "@/src/app/_data/data";
+import { Fade } from "@animations/Fade";
+import { StaggerGroup } from "@animations/Stagger";
+import { Text } from "@components/Text";
 
 export default function Hero() {
   return (
     <section>
-      <article>Hero</article>
+      <Fade as="article" trigger="mount" direction="up" duration={0.6}>
+        <h1>Hero</h1>
+      </Fade>
     </section>
   );
 }
