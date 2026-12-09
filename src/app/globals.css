@@ -8,7 +8,7 @@
 
   /* Colors */
   --color-brand-black: #000000;
-  --color-brand-dark: #10101c;
+  --color-brand-dark: #242424;
   --color-brand-gray: #cdcdcd;
   --color-brand-light: #efebe4;
   --color-brand-yellow: #e29d20;
@@ -62,7 +62,7 @@
   }
 
   .section-subtitle {
-    @apply font-bakbak text-2xl md:text-4xl font-semibold mb-4;
+    @apply font-bakbak text-3xl md:text-4xl font-semibold mb-4;
   }
 
   /* ==========================================================================

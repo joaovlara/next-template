@@ -11,7 +11,7 @@ export default function About() {
         <FadeUp delay={0.4} className="about-content">
           <div className="md:w-2/3">
             <h3 className="section-subtitle">{AboutData.h3}</h3>
-            <p className="leading-relaxed text-base md:text-lg">
+            <p className="leading-relaxed text-2xl">
               {AboutData.p}
             </p>
           </div>

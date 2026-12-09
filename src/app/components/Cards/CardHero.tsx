@@ -1,5 +1,6 @@
 import { FiArrowUpRight } from "react-icons/fi";
 import { infos } from "@data/data";
+import { FadeUp } from "../Animations/FadeUp";
 
 interface CardHeroProps {
   text: string;
@@ -7,7 +8,7 @@ interface CardHeroProps {
 
 export function CardHero({ text }: CardHeroProps) {
   return (
-    <div className="card-hero">
+    <FadeUp className="card-hero">
       <p className="text-2xl md:text-3xl font-medium text-brand-black leading-tight">
         {text}
       </p>
@@ -21,6 +22,6 @@ export function CardHero({ text }: CardHeroProps) {
       >
         <FiArrowUpRight />
       </a>
-    </div>
+    </FadeUp>
   );
 }

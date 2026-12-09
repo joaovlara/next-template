@@ -18,6 +18,7 @@ export default function Hero() {
             </StaggerItem>
 
             <StaggerItem className="grid md:grid-cols-2 gap-8 items-start">
+              
               <CardHero text={HeroData.cardText} />
 
               <TextType
