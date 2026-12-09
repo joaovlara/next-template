@@ -7,7 +7,7 @@
   --font-poppins: "Poppins", sans-serif;
 
   /* Colors */
-  --color-brand-black: #000000;
+  --color-brand-black: #131313;
   --color-brand-dark: #242424;
   --color-brand-gray: #cdcdcd;
   --color-brand-light: #efebe4;
@@ -58,11 +58,11 @@
   }
 
   .section-title {
-    @apply font-bakbak text-4xl md:text-6xl font-bold uppercase;
+    @apply font-bakbak text-4xl md:text-6xl font-semibold uppercase;
   }
 
   .section-subtitle {
-    @apply font-bakbak text-3xl md:text-4xl font-semibold mb-4;
+    @apply font-bakbak text-3xl md:text-4xl mb-4;
   }
 
   /* ==========================================================================
@@ -105,7 +105,7 @@
   }
 
   .drawer-panel {
-    @apply fixed top-0 right-0 h-full w-4/5 max-w-xs bg-brand-dark z-50 p-6 flex flex-col justify-between shadow-xl transition-transform duration-300 ease-in-out;
+    @apply fixed top-0 right-0 h-full w-4/5 max-w-xs bg-brand-black z-50 p-6 flex flex-col justify-between shadow-xl transition-transform duration-300 ease-in-out;
   }
 
   .footer-top {
