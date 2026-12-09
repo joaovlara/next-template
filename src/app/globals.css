@@ -2,7 +2,7 @@
 
 @theme {
   /* Fonts */
-  --font-montserrat: "Poppins", sans-serif;
+  --font-montserrat: ",montserrat", sans-serif;
 
   /* Colors */
   --color-primary: #4f46e5; /* Exemplo: Indigo-600 */
@@ -13,35 +13,22 @@
   --color-gray-300: #8c8c8c;
   --color-gray-400: #595959;
   --color-gray-500: #262626;
-
-  /* Animations */
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
+
+  a,
+  button {
+    @apply cursor-pointer transition-colors duration-300;
+  }
 }
 
 @layer components {
-  /* Botão padrão */
-  .btn {
-    @apply inline-flex items-center justify-center px-6 py-2 rounded-md font-semibold text-white cursor-pointer transition-colors duration-300;
-  }
-
-  /* Container centralizado */
-  .container {
-    @apply max-w-7xl mx-auto px-4;
-  }
-
-  /* Texto padrão */
-  .text {
-    @apply text-base md:text-lg text-gray-700 leading-relaxed;
-  }
-
-  /* Legenda / caption */
-  .caption {
-    @apply text-sm text-gray-500 italic;
+  .section-container {
+    @apply container px-3 py-1 mx-auto max-w-5xl;
   }
 }
 

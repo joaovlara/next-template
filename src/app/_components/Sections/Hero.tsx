@@ -1,4 +1,6 @@
 import { Fade } from "@animations/Fade";
+import { StaggerGroup } from "@animations/Stagger";
+import { Text } from "@components/Text";
 
 export default function Hero() {
   return (
