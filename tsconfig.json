@@ -23,7 +23,8 @@
       "@components/*": ["./src/app/_components/*"],
       "@animations/*": ["./src/app/_components/Animations/*"],
       "@data/*": ["./src/app/_data/*"],
-      "@images/*": ["./public/images/*"]
+      "@images/*": ["./public/images/*"],
+      "@lib/*": ["./src/app/_lib/*"],
 
     }
   },
