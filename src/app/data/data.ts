@@ -93,7 +93,7 @@ export const HighlightsData = {
       id: 3,
       variant: "orange" as const,
       title: "Rápido e sem complicação",
-      text: "Projetos únicos e personalizados ou templates e pacotes para quando a agilidade conta.",
+      text: "Escolha entre um projeto customizado ou um template pronto e acelere a sua entrega.",
     },
   ],
 };
