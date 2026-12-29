@@ -5,12 +5,10 @@ import { FadeUp } from "../Animations/FadeUp";
 
 export default function Portfolio() {
   return (
-    <section className="py-16 bg-brand-orange text-brand-black">
-      <article className="container px-4">
+    <section className="section-orange">
+      <article className="container">
         <FadeUp className="space-y-6 pb-8">
-          <h2 className="font-bakbak text-4xl md:text-6xl font-bold uppercase">
-            {PortfolioHeaderData.title}
-          </h2>
+          <h2 className="section-title">{PortfolioHeaderData.title}</h2>
           <p className="max-w-2xl leading-relaxed">
             {PortfolioHeaderData.description}
           </p>

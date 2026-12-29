@@ -29,13 +29,11 @@ const CardServices1: React.FC<CardServices1Props> = ({ onPrev, onNext }) => {
   } = service;
 
   return (
-    <section className="card relative overflow-hidden bg-brand-dark text-brand-light w-[90vw] md:w-[70vw] md:min-h-125 shrink-0 p-6 sm:p-8 md:p-12 flex flex-col justify-between select-none">
+    <section className="service-slide card-dark flex flex-col justify-between">
       {/* Cabeçalho */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5">
-          <h2 className="font-bakbak text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.95] tracking-tight text-brand-light whitespace-pre-line">
-            {title}
-          </h2>
+          <h2 className="service-slide-title">{title}</h2>
         </div>
 
         <div className="lg:col-span-7 lg:pl-4">

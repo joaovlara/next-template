@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./variants.css";
 
 @theme {
   /* Fonts */
@@ -6,8 +7,8 @@
   --font-poppins: "Poppins", sans-serif;
 
   /* Colors */
-  --color-brand-black: #000000;
-  --color-brand-dark: #10101c;
+  --color-brand-black: #131313;
+  --color-brand-dark: #242424;
   --color-brand-gray: #cdcdcd;
   --color-brand-light: #efebe4;
   --color-brand-yellow: #e29d20;
@@ -21,6 +22,7 @@
     scroll-behavior: smooth;
     @apply font-poppins;
   }
+
   h1 {
     @apply font-bakbak text-6xl md:text-7xl lg:text-9xl font-semibold uppercase;
   }
@@ -31,39 +33,19 @@
 
   a,
   button {
-    @apply hover:cursor-pointer transition-colors duration-300 inline-block;
-  }
-
-  /* Container centralizado */
-  .container {
-    @apply max-w-7xl mx-auto px-3 py-1.5;
+    @apply cursor-pointer transition-colors duration-300;
   }
 }
 
+@utility container {
+  @apply max-w-7xl mx-auto px-4;
+}
+
 @layer components {
-  .carousel {
-    @apply flex justify-around gap-6 p-6  overflow-x-auto scrollbar-none;
-  }
-
-  /* Botão padrão */
-  .btn {
-    @apply bg-brand-red hover:bg-white hover:text-black w-full p-3 rounded;
-  }
-
-  .btn-outline {
-    @apply border-2 border-brand-red hover:bg-white hover:text-black w-full p-3 rounded;
-  }
-
-  .item-nav {
-    @apply hover:text-brand-teal;
-  }
-
-  .btn-cta {
-    @apply rounded bg-brand-black text-brand-light p-3 w-full md:min-w-100
-  }
-
-  /* Texto padrão */
-  .text {
+  /* ==========================================================================
+     1. TIPOGRAFIA & ESTRUTURAS GLOBAIS
+     ========================================================================== */
+  .text-body {
     @apply text-brand-gray leading-relaxed;
   }
 
@@ -71,22 +53,200 @@
     @apply text-sm text-brand-gray italic;
   }
 
-  .h3-cta {
-    @apply font-bakbak text-4xl md:text-5xl lg:text-7xl font-semibold uppercase
+  .divider {
+    @apply my-10 border-t border-brand-gray/30;
   }
 
-  /* Cards */
+  .section-title {
+    @apply font-bakbak text-4xl md:text-6xl font-semibold uppercase;
+  }
+
+  .section-subtitle {
+    @apply font-bakbak text-3xl md:text-4xl mb-4;
+  }
+
+  /* ==========================================================================
+     2. ESTRUTURA BASE DE BOTÕES, BADGES & CONTROLOS
+     ========================================================================== */
+  .btn,
+  .btn-outline {
+    @apply inline-flex items-center justify-center w-full p-3 rounded font-medium;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full py-2 px-3 text-sm font-semibold;
+  }
+
+  .pill-tag {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
+  }
+
+  .ctrl-btn {
+    @apply flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300;
+  }
 
   .card {
-    @apply rounded-2xl shadow-sm bg-white p-3;
+    @apply rounded-2xl shadow-sm p-3;
   }
-  .bento-card {
-    @apply rounded-2xl p-6 flex items-center justify-center font-bold bg-brand-light;
-  }
-}
 
-@layer utilities {
-  .bg-gradient {
-    @apply bg-gradient-to-r;
+  /* ==========================================================================
+     3. NAVEGAÇÃO & FOOTER
+     ========================================================================== */
+  .navbar {
+    @apply h-[10dvh] border-b border-brand-teal/30 flex items-center;
+  }
+
+  .item-nav {
+    @apply font-semibold hover:text-brand-teal;
+  }
+
+  .drawer-overlay {
+    @apply fixed inset-0 bg-black/60 z-40 transition-opacity duration-300;
+  }
+
+  .drawer-panel {
+    @apply fixed top-0 right-0 h-full w-4/5 max-w-xs bg-brand-black z-50 p-6 flex flex-col justify-between shadow-xl transition-transform duration-300 ease-in-out;
+  }
+
+  .footer-top {
+    @apply flex flex-col items-center text-center md:flex-row md:justify-between md:text-left gap-8;
+  }
+
+  .footer-bottom {
+    @apply flex flex-col-reverse sm:flex-row items-center justify-between gap-4 text-center sm:text-left;
+  }
+
+  /* ==========================================================================
+     4. SECÇÃO HERO
+     ========================================================================== */
+  .hero-section {
+    @apply min-h-[90dvh] py-8 md:py-12 flex items-center justify-center;
+  }
+
+  .hero-layout {
+    @apply flex flex-col md:flex-row md:items-center gap-8;
+  }
+
+  .hero-subtitle {
+    @apply font-semibold text-2xl md:text-3xl leading-snug;
+  }
+
+  .hero-socials {
+    @apply flex flex-row md:flex-col gap-4 md:gap-8 py-2 md:py-0;
+  }
+
+  .social-icon-link {
+    @apply inline-flex items-center justify-center transition-all duration-200 ease-out hover:scale-115 hover:text-brand-yellow active:scale-95;
+  }
+
+  .card-hero {
+    @apply rounded-2xl shadow-sm bg-brand-orange min-h-30 px-6 py-4 flex justify-between items-center gap-4;
+  }
+
+  /* ==========================================================================
+     5. SECÇÃO ABOUT & SERVICES
+     ========================================================================== */
+  .about-content {
+    @apply flex flex-col md:flex-row items-center justify-between gap-8 pt-8 md:pt-12;
+  }
+
+  .services-carousel {
+    @apply overflow-hidden cursor-grab active:cursor-grabbing rounded-2xl;
+  }
+
+  .services-track {
+    @apply flex gap-3 md:gap-5 w-max;
+  }
+
+  .service-slide {
+    @apply relative overflow-hidden rounded-2xl shadow-sm w-[90vw] md:w-[70vw] md:min-h-125 shrink-0 p-6 sm:p-8 md:p-12 select-none;
+  }
+
+  .service-slide-title {
+    @apply font-bakbak text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.95] tracking-tight text-brand-light whitespace-pre-line;
+  }
+
+  .floating-stat-shadow {
+    @apply absolute h-full w-full rounded-2xl bg-brand-black;
+  }
+
+  .floating-stat-surface {
+    @apply relative rounded-2xl p-5 shadow-lg;
+  }
+
+  /* ==========================================================================
+     6. SECÇÃO PORTFOLIO
+     ========================================================================== */
+  .portfolio-desktop-grid {
+    @apply flex flex-col gap-4 w-full h-full;
+  }
+
+  .portfolio-desktop-row {
+    @apply flex gap-4 w-full min-h-0;
+  }
+
+  .portfolio-mobile-list {
+    @apply md:hidden flex flex-col gap-3;
+  }
+
+  .portfolio-mobile-item {
+    @apply relative w-full rounded-2xl overflow-hidden text-left cursor-pointer select-none transition-colors;
+  }
+
+  .portfolio-card {
+    @apply relative block overflow-hidden rounded-2xl text-left select-none cursor-pointer bg-brand-dark;
+  }
+
+  .portfolio-action-btn {
+    @apply flex items-center justify-center rounded-full transition-all duration-300;
+  }
+
+  /* ==========================================================================
+     7. SECÇÃO CTA
+     ========================================================================== */
+  .cta-card {
+    @apply rounded-3xl p-6 md:p-10 lg:p-12 text-brand-dark;
+  }
+
+  .cta-header {
+    @apply grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end;
+  }
+
+  .cta-eyebrow {
+    @apply text-xs md:text-sm tracking-[0.28em] uppercase font-medium;
+  }
+
+  .cta-title {
+    @apply font-bakbak uppercase leading-[0.9] text-5xl sm:text-6xl md:text-7xl lg:text-8xl;
+  }
+
+  .cta-label {
+    @apply text-xs tracking-[0.24em] uppercase font-medium text-brand-dark/80;
+  }
+
+  .cta-footer-grid {
+    @apply grid gap-8 md:grid-cols-3 text-base;
+  }
+  /* ==========================================================================
+     8. SECÇÃO HIGHLIGHTS
+     ========================================================================== */
+  .media-banner {
+    @apply relative w-full h-96 md:h-125 rounded-2xl shadow-sm overflow-hidden;
+  }
+
+  .highlights-overlay {
+    @apply relative z-10 max-w-5xl mx-auto px-4 -mt-36 md:-mt-50 overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y;
+  }
+
+  .highlights-track {
+    @apply flex w-max mx-auto gap-6 md:gap-8;
+  }
+
+  .highlight-item {
+    @apply shrink-0 w-[80vw] sm:w-72 md:w-76 select-none;
+  }
+
+  .highlight-card {
+    @apply flex flex-col justify-end h-75 w-full p-6 pointer-events-none;
   }
 }

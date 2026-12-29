@@ -26,6 +26,7 @@ export type SplitTextEffect =
 export interface SplitTextProps {
   text: string;
   className?: string;
+  highlightClassName?: string;
   delay?: number;
   duration?: number;
   ease?: string | ((t: number) => number);
@@ -53,6 +54,7 @@ type Look = {
   to: gsap.TweenVars;
   ease: string | ((t: number) => number);
 };
+type TextSegment = { text: string; highlighted: boolean };
 type Spring = { y: number; v: number };
 type Kick = { index: number; velocity: number; at: number };
 
@@ -71,6 +73,21 @@ const fontsAreLoaded = (): boolean =>
 
 const waveEase = (t: number) =>
   1 - Math.cos(t * Math.PI * 1.5) * Math.pow(1 - t, 1.2);
+
+const parseHighlightedText = (input: string): TextSegment[] => {
+  const parts = input.split(/(\*[^*]+\*)/g);
+  return parts
+    .filter(Boolean)
+    .map((part) => {
+      const isHighlighted =
+        part.startsWith("*") && part.endsWith("*") && part.length > 2;
+
+      return {
+        text: isHighlighted ? part.slice(1, -1) : part,
+        highlighted: isHighlighted,
+      };
+    });
+};
 
 const getEffect = (effect: SplitTextEffect, em: number): Look => {
   switch (effect) {
@@ -128,6 +145,7 @@ const getEffect = (effect: SplitTextEffect, em: number): Look => {
 const SplitText = ({
   text,
   className = "",
+  highlightClassName,
   delay = 50,
   duration = 1.25,
   ease,
@@ -535,12 +553,13 @@ const SplitText = ({
       to !== undefined ||
       effect === "rise" ||
       effect === "fade");
+  const segments = parseHighlightedText(text);
 
   return (
     <Tag
       key={text}
       ref={ref}
-      className={`split-parent inline-block whitespace-normal ${clip ? "overflow-hidden" : "overflow-visible"} ${trigger === "click" ? "cursor-pointer" : ""} ${className}`}
+      className={`split-parent inline-block ${clip ? "overflow-hidden" : "overflow-visible"} whitespace-pre-wrap ${trigger === "click" ? "cursor-pointer" : ""} ${className}`}
       style={{
         textAlign,
         wordWrap: "break-word",
@@ -548,7 +567,15 @@ const SplitText = ({
         visibility: ready ? undefined : "hidden",
       }}
     >
-      {text}
+      {segments.map((seg, idx) =>
+        seg.highlighted ? (
+          <span key={idx} data-highlight="true" className={highlightClassName}>
+            {seg.text}
+          </span>
+        ) : (
+          <span key={idx}>{seg.text}</span>
+        ),
+      )}
     </Tag>
   );
 };

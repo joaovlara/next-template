@@ -10,33 +10,19 @@ interface CardControlsProps {
   className?: string;
 }
 
-const CONTROLS_STYLES: Record<ControlsVariant, { prev: string; next: string }> =
-  {
-    dark: {
-      prev: "border-brand-light/40 text-brand-light hover:bg-brand-light hover:text-brand-black",
-      next: "bg-brand-red text-brand-light hover:bg-brand-orange",
-    },
-    red: {
-      prev: "border-brand-light/60 text-brand-light hover:bg-brand-light hover:text-brand-black",
-      next: "bg-brand-black text-brand-light hover:bg-brand-light hover:text-brand-black",
-    },
-  };
-
 const CardControls: React.FC<CardControlsProps> = ({
   onPrev,
   onNext,
   variant = "dark",
   className = "",
 }) => {
-  const styles = CONTROLS_STYLES[variant];
-
   return (
-    <div className={`relative z-30 flex items-center gap-3 ${className}`}>
+    <div className={`relative z-30 flex items-center gap-3 ${className}`.trim()}>
       <button
         type="button"
         onClick={onPrev}
         aria-label="Anterior"
-        className={`flex h-11 w-11 items-center justify-center rounded-full border ${styles.prev}`}
+        className={`ctrl-btn ctrl-btn-${variant}-prev`}
       >
         <FiArrowLeft className="text-lg" />
       </button>
@@ -45,7 +31,7 @@ const CardControls: React.FC<CardControlsProps> = ({
         type="button"
         onClick={onNext}
         aria-label="Próximo"
-        className={`flex h-11 w-11 items-center justify-center rounded-full ${styles.next}`}
+        className={`ctrl-btn ctrl-btn-${variant}-next`}
       >
         <FiArrowRight className="text-lg" />
       </button>

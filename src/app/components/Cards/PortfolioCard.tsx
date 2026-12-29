@@ -38,9 +38,9 @@ export function PortfolioCard({
           onToggle();
         }
       }}
-      className={`bento-card group relative block overflow-hidden rounded-2xl p-0 text-left select-none cursor-pointer ${
+      className={`portfolio-card group ${
         isExpanded ? "z-20" : ""
-      } ${className}`}
+      } ${className}`.trim()}
     >
       {/* Imagem de fundo */}
       <img
@@ -72,13 +72,13 @@ export function PortfolioCard({
               onToggle();
             }}
             aria-label={`Fechar ${item.title}`}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-red text-brand-light hover:bg-brand-light hover:text-brand-black"
+            className="portfolio-action-btn h-10 w-10 bg-brand-red text-brand-light hover:bg-brand-light hover:text-brand-black"
           >
             <FiX className="text-lg" />
           </button>
         ) : (
           <span
-            className={`flex items-center justify-center rounded-full bg-brand-black/60 text-brand-light backdrop-blur-xs transition-transform duration-300 group-hover:scale-110 group-hover:bg-brand-yellow group-hover:text-brand-black ${
+            className={`portfolio-action-btn bg-brand-black/60 text-brand-light backdrop-blur-xs group-hover:scale-110 group-hover:bg-brand-yellow group-hover:text-brand-black ${
               isShrunk ? "h-8 w-8" : "h-9 w-9"
             }`}
           >
@@ -96,7 +96,7 @@ export function PortfolioCard({
       >
         <div className="flex items-center gap-2 mb-2">
           {item.category && (
-            <span className="truncate rounded-full bg-brand-yellow px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-black">
+            <span className="pill-tag truncate bg-brand-yellow text-brand-black py-0.5 px-2.5">
               {item.category}
             </span>
           )}
@@ -142,7 +142,7 @@ export function PortfolioCard({
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   aria-label={`Abrir ${item.title} em nova aba`}
-                  className="inline-flex shrink-0 items-center gap-2 self-start sm:self-end rounded-full bg-brand-yellow px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-brand-black hover:bg-brand-light"
+                  className="pill-tag shrink-0 gap-2 self-start sm:self-end bg-brand-yellow px-4 py-2.5 text-xs text-brand-black hover:bg-brand-light"
                 >
                   Ver projeto
                   <FiExternalLink className="text-sm" />
